@@ -1,299 +1,163 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>釜山跨年之旅 2026-2027</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap');
-
-        body {
-            font-family: 'Noto Sans TC', sans-serif;
-            background-color: #f4f6f9;
-        }
-
-        .glass-card {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-        }
-
-        .hide-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-
-        .hide-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
-    </style>
-</head>
-
-<body class="pb-24 min-h-screen text-slate-800">
-
-    <!-- 頁首 Header -->
-    <header class="bg-gradient-to-r from-sky-600 via-indigo-600 to-blue-800 text-white p-6 shadow-md rounded-b-3xl">
-        <div class="max-w-md mx-auto">
-            <div class="flex justify-between items-center mb-3">
-                <span class="bg-white/20 text-xs px-3 py-1 rounded-full backdrop-blur-md">🇰🇷 韓國自由行</span>
-                <span class="text-xs text-sky-100">9 天 8 夜</span>
-            </div>
-            <h1 class="text-2xl font-bold mb-1">釜山冬季跨年之旅 ❄️</h1>
-            <p class="text-xs text-sky-100 opacity-90"><i class="fa-regular font-normal fa-calendar mr-1"></i>2026/12/26
-                (五) ~ 2027/01/03 (六)</p>
-        </div>
-    </header>
-
-    <main class="max-w-md mx-auto px-4 mt-4 space-y-4">
-
-        <!-- 機票資訊卡片 -->
-        <section class="glass-card p-4 rounded-2xl border border-slate-100 shadow-sm">
-            <h3 class="text-xs font-bold text-slate-700 mb-2.5 flex items-center justify-between">
-                <span><i class="fa-solid fa-plane-departure text-sky-500 mr-1.5"></i> 星宇航空 Starlux Flight</span>
-                <span class="text-[10px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full font-normal">一航廈 T1</span>
-            </h3>
-
-            <div class="grid grid-cols-2 gap-2 text-xs">
-                <!-- 去程 -->
-                <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-100">
-                    <div class="flex justify-between items-center text-[10px] font-bold text-slate-400 mb-1">
-                        <span>去程 12/26 (五)</span>
-                        <span class="text-sky-600">JX902</span>
-                    </div>
-                    <div class="flex justify-between items-center font-bold text-slate-800">
-                        <span>14:50 TPE</span>
-                        <i class="fa-solid fa-arrow-right text-[10px] text-slate-300"></i>
-                        <span>17:55 PUS</span>
-                    </div>
-                    <div class="text-[10px] text-slate-400 mt-1">桃園 ➔ 釜山金海</div>
-                </div>
-
-                <!-- 回程 -->
-                <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-100">
-                    <div class="flex justify-between items-center text-[10px] font-bold text-slate-400 mb-1">
-                        <span>回程 01/03 (六)</span>
-                        <span class="text-sky-600">JX903</span>
-                    </div>
-                    <div class="flex justify-between items-center font-bold text-slate-800">
-                        <span>18:55 PUS</span>
-                        <i class="fa-solid fa-arrow-right text-[10px] text-slate-300"></i>
-                        <span>20:40 TPE</span>
-                    </div>
-                    <div class="text-[10px] text-slate-400 mt-1">釜山金海 ➔ 桃園</div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 工具區塊 (匯率 & 天氣) -->
-        <section class="grid grid-cols-2 gap-3">
-            <!-- 匯率快速算 -->
-            <div class="glass-card p-3 rounded-2xl border border-slate-100 shadow-sm">
-                <div class="flex items-center text-xs font-semibold text-slate-600 mb-2">
-                    <i class="fa-solid fa-calculator text-sky-500 mr-1.5"></i> 韓元速算 (KRW→TWD)
-                </div>
-                <input type="number" id="krwInput" placeholder="輸入韓元 (例:10000)" oninput="calcExchange()"
-                    class="w-full text-xs p-1.5 border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-sky-500 bg-slate-50">
-                <div class="mt-1.5 text-xs text-right font-bold text-sky-600" id="twdResult">≈ NT$ 0</div>
-            </div>
-
-            <!-- 天氣與提醒 -->
-            <div class="glass-card p-3 rounded-2xl border border-slate-100 shadow-sm flex flex-col justify-between">
-                <div>
-                    <div class="flex items-center text-xs font-semibold text-slate-600 mb-1">
-                        <i class="fa-solid fa-temperature-low text-blue-500 mr-1.5"></i> 冬季氣溫穿著
-                    </div>
-                    <p class="text-[11px] text-slate-500 leading-tight">均溫 -2°C ~ 7°C，建議洋蔥式穿法、長版羽絨外套與保暖配件。</p>
-                </div>
-                <span class="text-[10px] text-indigo-600 font-medium mt-1">💡 海邊風大注意防風</span>
-            </div>
-        </section>
-
-        <!-- 日期導航橫條 -->
-        <section class="relative">
-            <div class="flex space-x-2 overflow-x-auto hide-scrollbar py-1" id="dayTabs">
-                <!-- 由 JavaScript 自動產生 -->
-            </div>
-        </section>
-
-        <!-- 當天行程列表 -->
-        <section class="space-y-3" id="timelineList">
-            <!-- 由 JavaScript 自動產生 -->
-        </section>
-
-        <!-- 出發準備與行囊檢查清單卡片 -->
-        <section class="glass-card p-4 rounded-2xl border border-slate-100 shadow-sm">
-            <h3 class="text-sm font-bold text-slate-700 mb-3 flex items-center justify-between">
-                <span><i class="fa-solid fa-list-check text-sky-500 mr-2"></i> 出發前待辦 & 檢查清單</span>
-            </h3>
-
-            <div class="space-y-3">
-                <!-- 出發前幾天關鍵待辦 -->
-                <div class="bg-amber-50/70 p-2.5 rounded-xl border border-amber-100 space-y-1.5">
-                    <div class="text-[11px] font-bold text-amber-800 flex items-center">
-                        <i class="fa-solid fa-bell text-amber-500 mr-1.5"></i> 出發前 3~7 天必做項目
-                    </div>
-                    <label class="flex items-center space-x-2 cursor-pointer text-xs text-slate-700">
-                        <input type="checkbox" class="rounded text-amber-500 focus:ring-amber-400">
-                        <span class="font-medium">投保海外旅平險 & 旅遊不便險</span>
-                    </label>
-                    <label class="flex items-center space-x-2 cursor-pointer text-xs text-slate-700">
-                        <input type="checkbox" class="rounded text-amber-500 focus:ring-amber-400">
-                        <span class="font-medium">預約桃園機場接送 (往/返)</span>
-                    </label>
-                </div>
-
-                <!-- 隨行物品清單 -->
-                <div class="grid grid-cols-2 gap-2 text-xs">
-                    <label class="flex items-center space-x-2 cursor-pointer">
-                        <input type="checkbox" checked class="rounded text-sky-500 focus:ring-sky-400">
-                        <span>護照 (有效期>6個月)</span>
-                    </label>
-                    <label class="flex items-center space-x-2 cursor-pointer">
-                        <input type="checkbox" checked class="rounded text-sky-500 focus:ring-sky-400">
-                        <span>韓國轉接頭 (雙圓孔)</span>
-                    </label>
-                    <label class="flex items-center space-x-2 cursor-pointer">
-                        <input type="checkbox" class="rounded text-sky-500 focus:ring-sky-400">
-                        <span>eSIM / 網卡開通</span>
-                    </label>
-                    <label class="flex items-center space-x-2 cursor-pointer">
-                        <input type="checkbox" class="rounded text-sky-500 focus:ring-sky-400">
-                        <span>WoWPASS / 交通卡</span>
-                    </label>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <script>
-        function calcExchange() {
-            const krw = document.getElementById('krwInput').value;
-            const rate = 0.024;
-            const twd = Math.round(krw * rate);
-            document.getElementById('twdResult').innerText = `≈ NT$ ${twd.toLocaleString()}`;
-        }
-
-        const daysData = [
-            {
-                date: "12/26 (五)", title: "Day 1: 飛往釜山 & 南浦洞夜市",
-                items: [
-                    { time: "12:50", name: "桃園機場 (T1) 報到", desc: "搭乘星宇 JX902 (14:50 起飛)，提早 2 小時托運行李與過安檢", tag: "航班", map: "Taiwan Taoyuan International Airport Terminal 1" },
-                    { time: "17:55", name: "抵達釜山金海機場 (PUS)", desc: "入境通關、領取 eSIM / 入境填表、搭乘機場輕軌轉捷運至飯店 Check-in", tag: "交通", map: "Gimhae International Airport" },
-                    { time: "20:00", name: "南浦洞光復路聖誕燈飾", desc: "欣賞冬天聖誕燈宴，吃黑糖餅、辣炒年糕暖胃夜宵", tag: "景點/美食", map: "Nampo-dong Shopping Area" }
-                ]
-            },
-            {
-                date: "12/27 (六)", title: "Day 2: 海邊膠囊列車 & 影島海景",
-                items: [
-                    { time: "09:30", name: "海雲台藍線公園 (膠囊列車)", desc: "搭乘清沙浦到尾浦熱門彩色膠囊列車，欣賞絕美海景（需預先訂票）", tag: "必去", map: "Haeundae Blueline Park" },
-                    { time: "13:00", name: "清沙浦烤貝類一條街", desc: "海邊享用新鮮烤扇貝與海鮮泡麵", tag: "美食", map: "Cheongsapo" },
-                    { time: "15:30", name: "白淺灘文化村", desc: "漫步沿海崖壁壁畫村，找間海景咖啡廳休息看夕陽", tag: "景點", map: "Huinneyeoul Culture Village" }
-                ]
-            },
-            {
-                date: "12/28 (日)", title: "Day 3: 童話彩虹村 & 松島海上纜車",
-                items: [
-                    { time: "10:00", name: "甘川洞文化村", desc: "尋找小王子與狐狸合照，俯瞰彩色小屋積木景觀", tag: "景點", map: "Gamcheon Culture Village" },
-                    { time: "14:00", name: "松島海上纜車 & 天空步道", desc: "搭乘透明水晶纜車跨越海面，走訪松島龍宮雲橋", tag: "景點", map: "Songdo Marine Cable Car" }
-                ]
-            },
-            {
-                date: "12/29 (一)", title: "Day 4: 冬季極致放鬆 Sweat & Spa",
-                items: [
-                    { time: "10:30", name: "新世界 Spa Land 汗蒸幕", desc: "五星級頂級汗蒸幕體驗，享受各式主題搓澡與黃土房放鬆避寒", tag: "放鬆", map: "Centum City Shinsegae Spa Land" },
-                    { time: "16:00", name: "Centum City 購物中心", desc: "逛金氏世界紀錄最大百貨公司，吃美食街補給", tag: "購物", map: "Shinsegae Centum City" }
-                ]
-            },
-            {
-                date: "12/30 (二)", title: "Day 5: 釜山海邊神社與樂天世界",
-                items: [
-                    { time: "09:30", name: "海東龍宮寺", desc: "座落於海邊岩石上的美麗寺廟，祈求新的一年順利", tag: "文化", map: "Haedong Yonggungsa Temple" },
-                    { time: "13:30", name: "樂天世界 Adventure 釜山", desc: "打卡室外城堡與遊樂設施（冬天記得戴毛帽防風）", tag: "遊樂園", map: "Lotte World Adventure Busan" }
-                ]
-            },
-            {
-                date: "12/31 (三)", title: "Day 6: 跨年夜！廣安里無人機與倒數",
-                items: [
-                    { time: "14:00", name: "西面商圈 Shopping", desc: "採買韓國美妝、服飾、地下街逛街", tag: "購物", map: "Seomyeon Shopping District" },
-                    { time: "18:00", name: "廣安里海灘 豬肉湯飯晚餐", desc: "享用熱騰騰的地道釜山豬肉湯飯暖胃", tag: "美食", map: "Gwangalli Beach" },
-                    { time: "23:00", name: "廣安里海灘 跨年倒數燈光秀", desc: "參加大型跨年倒數活動、廣安大橋夜景與無人機燈光秀！", tag: "跨年重點", map: "Gwangalli Beach" }
-                ]
-            },
-            {
-                date: "01/01 (四)", title: "Day 7: 2027 元旦元氣迎曙光",
-                items: [
-                    { time: "11:00", name: "五六島 Skywalk", desc: "走上懸崖邊的透明玻璃棧道，欣賞新年的第一片大海", tag: "景點", map: "Oryukdo Skywalk" },
-                    { time: "15:00", name: "田浦咖啡街", desc: "文青咖啡廳尋寶，品嚐手沖咖啡與精緻甜點", tag: "休閒", map: "Jeonpo Cafe Street" }
-                ]
-            },
-            {
-                date: "01/02 (五)", title: "Day 8: 影島夜景與最後採買",
-                items: [
-                    { time: "11:00", name: "釜山塔 / 龍頭山公園", desc: "登上釜山塔俯瞰全市港口景致", tag: "景點", map: "Busan Tower" },
-                    { time: "16:00", name: "樂天超市 (光復店)", desc: "買齊韓國零食、泡麵、伴手禮海苔，直接提供退稅服務", tag: "採買", map: "Lotte Mart Gwangbok" }
-                ]
-            },
-            {
-                date: "01/03 (六)", title: "Day 9: 樂天採買 & 準備返台",
-                items: [
-                    { time: "12:00", name: "西面地下街 / 樂天百貨最後巡禮", desc: "補齊未買到的美妝服飾與午餐", tag: "購物", map: "Seomyeon Underground Shopping Center" },
-                    { time: "16:30", name: "金海國際機場 (PUS) 報到", desc: "搭乘星宇 JX903 (18:55 起飛)，辦理退稅、領取免稅品", tag: "航班", map: "Gimhae International Airport" },
-                    { time: "20:40", name: "安全抵達桃園機場 (T1)", desc: "順利回到台灣，結束充實美好的釜山跨年之旅！", tag: "返家", map: "Taiwan Taoyuan International Airport Terminal 1" }
-                ]
-            }
-        ];
-
-        let currentDay = 0;
-
-        function renderTabs() {
-            const tabsContainer = document.getElementById('dayTabs');
-            tabsContainer.innerHTML = daysData.map((d, index) => `
-                <button onclick="switchDay(${index})" class="flex-none px-3 py-1.5 rounded-xl text-xs font-medium transition-all ${index === currentDay ? 'bg-sky-600 text-white shadow-sm' : 'bg-white text-slate-600 border border-slate-200'}">
-                    ${d.date.split(" ")[0]}
-                </button>
-            `).join('');
-        }
-
-        function renderTimeline() {
-            const timelineContainer = document.getElementById('timelineList');
-            const day = daysData[currentDay];
-
-            let html = `<div class="font-bold text-sm text-slate-700 mb-2 pl-1">${day.title}</div>`;
-
-            html += day.items.map(item => `
-                <div class="glass-card p-3.5 rounded-2xl border border-slate-100 shadow-sm flex items-start space-x-3">
-                    <div class="bg-sky-50 text-sky-700 text-[11px] font-bold px-2 py-1 rounded-lg flex-none mt-0.5">
-                        ${item.time}
-                    </div>
-                    <div class="flex-1">
-                        <div class="flex items-center justify-between">
-                            <h4 class="text-xs font-bold text-slate-800">${item.name}</h4>
-                            <span class="text-[10px] bg-slate-100 text-slate-500 px-1.5 py-0.5 rounded">${item.tag}</span>
-                        </div>
-                        <p class="text-[11px] text-slate-500 mt-1 leading-snug">${item.desc}</p>
-                        <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.map)}" target="_blank" 
-                           class="inline-flex items-center text-[10px] text-sky-600 font-medium mt-2 hover:underline">
-                            <i class="fa-solid fa-location-dot mr-1"></i> Google 地圖導航
-                        </a>
-                    </div>
-                </div>
-            `).join('');
-
-            timelineContainer.innerHTML = html;
-        }
-
-        function switchDay(index) {
-            currentDay = index;
-            renderTabs();
-            renderTimeline();
-        }
-
-        renderTabs();
-        renderTimeline();
-    </script>
-</body>
-
-</html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>釜山九天八夜自由行</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#22303f;--bg:#f6f1e7;--navy:#1f3a5f;--sea:#dcebf7;--yel:#fdf0c4;--pink:#fbdde3;--gray:#e8e6e1;--line:#d9d2c3}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:640px;padding:12px;background:var(--bg);color:var(--ink);font:400 16px/1.7 'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif}
+h1{font-size:26px;margin:8px 0;line-height:1.3}h2{font-size:20px;margin:18px 0 6px}
+.ex{font-size:13px;background:var(--yel);border:1px solid #e6cf7a;padding:1px 8px;border-radius:10px;font-weight:500;vertical-align:middle}
+.nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.nav button{min-height:72px;border-radius:20px;border:2px solid var(--navy);background:#fff;color:var(--navy);font:700 17px/1.3 inherit;font-family:inherit;cursor:pointer}
+.nav button.on{background:var(--navy);color:#fff}
+.nav i{display:block;font-style:normal;font-size:24px}
+.card{border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0;background:#fff}
+.s{background:var(--sea)}.f{background:var(--yel)}.b{background:var(--pink)}.n{background:var(--gray)}
+.btn{min-height:48px;border-radius:14px;border:0;background:var(--navy);color:#fff;padding:0 16px;font:inherit;font-weight:500;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn.o{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.days{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px}
+.days button{flex:0 0 78px;min-height:68px;border-radius:14px;border:2px solid var(--navy);background:#fff;font:inherit;font-size:15px;line-height:1.35;cursor:pointer}
+.days .on{background:var(--navy);color:#fff}
+.sum{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;border-bottom:2px solid var(--line)}
+.sum summary{min-height:44px;font-weight:700;cursor:pointer}
+.tr{margin:0 0 0 20px;padding:6px 12px;border-left:3px dashed var(--navy);font-size:15px;color:#4a5866}
+.it{animation:pop .45s cubic-bezier(.34,1.4,.64,1) both}
+.must{background:var(--navy);color:#fff;border-radius:10px;padding:0 8px;font-size:13px;margin-left:6px}
+.done .nm{text-decoration:line-through;opacity:.55}
+input[type=checkbox]{width:24px;height:24px;vertical-align:middle;margin-right:8px}
+input[type=text],input[type=number]{font:inherit;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:10px;width:100%;margin:4px 0}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.row>.btn{flex:0 0 auto}
+.bar{height:14px;background:var(--gray);border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--navy)}
+.art{width:100%;height:auto;display:block;border-radius:16px}
+.wv{animation:wave 6s ease-in-out infinite alternate}.gl{animation:fly 9s ease-in-out infinite alternate}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes wave{to{transform:translateX(-24px)}}
+@keyframes fly{to{transform:translate(30px,-8px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<h1>釜山九天八夜自由行 <span class="ex">範例資料</span></h1>
+<div class="nav" id="nav"></div>
+<section id="s0"></section><section id="s1" hidden></section><section id="s2" hidden></section><section id="s3" hidden></section>
+<script>
+/* ===== 資料區：之後只要改這裡 ===== */
+// 航班：[標題,班機,出發地,目的地,出發航廈,抵達航廈,起飛(當地),抵達(當地),飛行時數]（航廈、時數為範例）
+const F=[['去程 12/26（六）','JX902','TPE 桃園','PUS 金海','T1','國際線航廈','14:50','17:55','約 2 小時 5 分'],
+['回程 1/3（日）','JX903','PUS 金海','TPE 桃園','國際線航廈','T1','18:55','20:40','約 2 小時 45 分']];
+// 住宿（地址、車站、步行、編號皆為範例，請替換）
+const H=[{n:'西面 gemstay 飯店',a:'釜山 釜山鎮區 西面（範例，請補地址）',s:'西面站',w:'步行約 5 分',ci:'15:00',co:'11:00',q:'서면 젬스테이',d:'12/26–12/31'},
+{n:'廣安里 海洋2天堂飯店',a:'釜山 水營區 廣安里（範例，請補地址）',s:'廣安站',w:'步行約 10 分',ci:'16:00',co:'12:00',q:'광안리 오션투헤븐',d:'12/31–1/3'}];
+// 每日：[日期,星期,天氣圖示,高溫,低溫,降雨%,穿搭,住宿編號,[行程],雨天方案]
+// 行程：[時間,名稱,類型(s景點 f美食 b購物 n其他),地圖搜尋字,說明,到下一站的交通]（交通、預算、營業時間皆為範例）
+const D=[
+['12/26','六','☁️',9,2,20,'厚外套、圍巾',[0],[
+['14:50','星宇 JX902 桃園→金海','n','김해국제공항','17:55 抵達（當地時間）',''],
+['18:30','買釜山 Pass、交通卡儲值','n','김해국제공항','機場售票機或便利商店','輕軌→沙上站轉 2 號線→西面｜約 55 分'],
+['20:00','味讚王烤肉 或 83獬豸','f','서면 83해치','烤肉｜招牌豬五花｜₩25,000／人｜CatchTable 先取號','']],'西面地下商街、樂天百貨'],
+['12/27','日','⛅',8,1,30,'外套；Arte 穿淺色衣服',[0],[
+['08:30','釜田市場早餐','f','부전시장','市場小吃｜₩8,000','步行 12 分｜約 900 公尺'],
+['09:30','田浦咖啡街','s','전포카페거리','停留約 1 小時','公車＋地鐵｜約 70 分'],
+['11:00','Arte Museum（釜山 Pass）','s','아르떼뮤지엄 부산','停留約 1.5 小時｜必去','計程車｜約 30 分'],
+['13:00','明星一隻雞','f','명성일마리닭','雞鍋｜₩20,000／人｜避開尖峰','地鐵＋步行｜約 40 分'],
+['15:00','影島・白淺灘文化村','s','흰여울문화마을','停留約 2 小時','計程車｜約 15 分'],
+['17:30','Age 海景咖啡（至 21:00，太晚就捨棄）','f','영도 카페 Age','咖啡｜₩7,000','計程車｜約 15 分'],
+['19:00','松島跨海纜車（視天氣）','s','송도해상케이블카','停留約 1 小時','']],'釜山博物館、Lotte 百貨'],
+['12/28','一','🌤',9,2,10,'一般外套',[0],[
+['08:30','札嘎其市場海鮮早餐','f','자갈치시장','海鮮、烤魚｜₩15,000','公車＋地鐵｜約 40 分'],
+['10:30','甘川洞文化村','s','감천문화마을','停留約 2.5 小時｜必去','公車＋地鐵｜約 35 分'],
+['13:00','密陽血腸豬肉湯飯','f','밀양돼지국밥','豬肉湯飯｜₩10,000','步行 10 分'],
+['14:30','南浦洞','b','남포동','美妝、服飾｜營業約 10:00–22:00｜退稅門檻依店家規定','步行 10 分｜約 800 公尺'],
+['18:30','富平罐頭市場','f','부평깡통시장','夜市小吃｜₩10,000','']],'樂天百貨、國際市場'],
+['12/29','二','☁️',9,3,30,'防風外套',[0],[
+['09:00','大海鮑魚粥（先取號）','f','미포 대해전복죽','鮑魚粥｜₩18,000｜先取號','步行 5 分'],
+['10:15','自然島鹽可頌','f','자연도소금빵','鹽可頌｜₩4,000','步行 5 分'],
+['11:00','膠囊列車（11:00–11:30 搭）→青沙浦','s','청사포','約 30 分','步行 15 分｜約 1 公里'],
+['12:30','青沙埔天空步道','s','청사포 다릿돌전망대','停留約 40 分','Uber／計程車｜約 25 分'],
+['14:00','海東龍宮寺','s','해동용궁사','停留約 1.5 小時｜必去','Uber／計程車｜約 20 分'],
+['16:00','Skyline Luge 滑車（最晚 18:00）','s','스카이라인루지 부산','停留約 1.5 小時｜趁天黑前','計程車至松亭站｜約 15 分'],
+['18:00','海岸列車（松亭，末班 18:30）','s','송정역','天氣不佳或太晚就直接搭地鐵','地鐵｜約 50 分'],
+['19:30','西面烤肉／豬肉湯飯，或味高烤肉','f','미고 연산','味高：蓮山站 1 號線 123／3 號線 305','']],'海雲台新世界百貨、水族館'],
+['12/30','三','🌤',8,0,10,'多層保暖',[0],[
+['08:30','高速巴士前往慶州','n','경주고속버스터미널','車程約 1 小時 10 分','步行／計程車｜約 10 分'],
+['10:00','借韓服・月精橋拍照','s','월정교','停留約 1.5 小時','步行 15 分｜約 1 公里'],
+['12:30','新羅製麵','f','신라제면','刀削麵｜₩10,000','步行 10 分'],
+['14:00','大陵苑・皇理團路・瞻星台','s','대릉원','停留約 3 小時｜必去','步行 20 分｜約 1.5 公里'],
+['17:30','獵奇辣炒年糕','f','엽기떡볶이 경주','辣炒年糕｜₩15,000','步行／計程車｜約 15 分'],
+['19:00','月精橋、東宮夜景','s','동궁과 월지','停留約 1.5 小時｜必去','高速巴士回釜山｜請確認末班車']],'慶州國立博物館、咖啡廳'],
+['12/31','四','☁️',8,1,20,'保暖；Spa 帶泳衣毛巾',[0,1],[
+['08:30','EGG DROP（西面樂天後門店）','f','에그드랍 서면','吐司三明治｜₩6,000','步行 10 分'],
+['10:30','退房、寄放行李（11:00 前）','n','서면 젬스테이','','步行／地鐵｜約 10 分'],
+['11:00','RUNNING MAN 體驗館','s','런닝맨 체험관 부산','停留約 1.5 小時','取行李寄放新飯店｜約 45 分'],
+['13:30','海雲台新世界百貨・Spa Land','b','센텀시티 신세계 스파랜드','停留約 3 小時｜退稅依店家規定','計程車｜約 20 分'],
+['16:00','廣安里海洋2天堂飯店入住','n','광안리 오션투헤븐','16:00 入住','步行 10 分'],
+['18:00','水邊最高豬肉湯飯','f','수변최고돼지국밥','豬肉湯飯｜₩10,000','步行 10 分'],
+['20:00','NongChukSan Mart 買葡萄','b','농축산마트 광안쌍용점','跨年葡萄 🍇｜請確認營業時間','步行回飯店'],
+['23:30','房內跨年看煙火、無人機','n','광안리해수욕장','以官方公告為準','']],'新世界百貨、Spa Land'],
+['1/1','五','🌤',7,0,10,'保暖',[1],[
+['10:00','醫美 JRYN（尚未預約）','n','JRYN','待預約｜元旦可能休診','計程車＋地鐵｜約 30 分'],
+['13:00','南浦洞・BIFF 廣場','b','BIFF광장','小吃、美妝｜元旦店家可能休息','步行 10 分'],
+['15:00','樂天超市・國際市場看棉被','b','국제시장','棉被、零食｜營業時間請確認','地鐵＋步行｜約 40 分'],
+['18:00','廣安里散步','s','광안리해수욕장','夜景、廣安大橋','']],'樂天百貨、咖啡廳'],
+['1/2','六','⛅',8,1,20,'保暖',[1],[
+['09:00','海雲台傳統市場（糖餅）','f','해운대시장','糖餅｜₩3,000','步行 15 分'],
+['10:30','海雲台米飛兔・ept 鞋店','b','해운대 미피','營業約 10:30–20:00','公車／計程車｜約 15 分'],
+['12:30','31cm 海鮮刀削麵','f','해운대 31cm 칼국수','刀削麵｜₩12,000','計程車｜約 20 分'],
+['14:00','The Sky・海月展望台','s','해월전망대','停留約 2 小時｜必去','計程車｜約 20 分'],
+['16:30','伴手禮：Busan BADA Sand-Land、Keveren House','b','부산 해운대구 우동1로20번길 21','禮品、餅乾','計程車回廣安里｜約 25 分'],
+['19:00','無人機表演','s','광안리해수욕장','以官方公告為準','']],'新世界百貨、海雲台室內市場'],
+['1/3','日','☁️',7,1,10,'保暖',[1],[
+['10:00','廣安里早午餐 working holiday','f','워킹홀리데이 광안리','早午餐｜₩15,000','步行 10 分'],
+['12:00','退房，廣安里散步','n','광안리','12:00 前退房','計程車／機場巴士｜約 50 分'],
+['15:30','提早到機場辦退稅','b','김해국제공항','請預留約 1 小時','']
+,['18:55','星宇 JX903 金海→桃園','n','김해국제공항','20:40 抵達（當地時間）','']],'咖啡廳、書店']];
+const SH=[['西面','樂天百貨、地下商街｜零食、美妝'],['南浦洞','BIFF、國際市場｜美妝、棉被、小吃'],['海雲台','新世界百貨、市場｜糖餅、禮品'],['廣安里','海邊商圈｜文創小物、咖啡']];
+/* ===== 程式 ===== */
+const $=s=>document.querySelector(s);
+let st={done:{},exp:{},rate:0.023,todo:[['確認護照效期',0],['買釜山 Pass、eSIM',0],['下載 Naver Map',0],['CatchTable 取號',0]],pack:[['護照',0],['手機充電器',0],['暖暖包',0],['保暖外套',0],['韓元現金',0]],f:{}};
+try{Object.assign(st,JSON.parse(localStorage.busan))}catch(e){}
+const sv=()=>{try{localStorage.busan=JSON.stringify(st)}catch(e){}};
+const mp=q=>'https://map.naver.com/p/search/'+encodeURIComponent(q);
+const nv=()=>$('#nav').scrollIntoView({behavior:'smooth'});
+const BK='<p><button class="btn o" style="width:100%;justify-content:center" onclick="nv()">↑ 返回主選單</button></p>';
+const T=['總覽','每日行程','行前清單','住宿速查'],I=['🏠','🗓️','✅','🏨'];
+$('#nav').innerHTML=T.map((t,i)=>`<button id="n${i}" onclick="go(${i})"><i>${I[i]}</i>${t}</button>`).join('');
+function go(i,q){[0,1,2,3].forEach(k=>{$('#s'+k).hidden=k!=i;$('#n'+k).className=k==i?'on':''});if(!q)nv()}
+const DT=D.map((_,i)=>new Date(Date.UTC(2026,11,26+i)).toISOString().slice(0,10));
+const nowD=()=>{const p=new URLSearchParams(location.search).get('now');return p?new Date(p):new Date()};
+function cd(){const n=nowD(),a=new Date('2026-12-26T14:50:00+08:00'),z=new Date('2027-01-03T20:40:00+08:00');let h;
+if(n<a){const m=Math.floor((a-n)/6e4);h=`距離出發還有 <b>${Math.floor(m/1440)} 天 ${Math.floor(m%1440/60)} 小時 ${m%60} 分</b>`}
+else if(n<=z){const o={timeZone:'Asia/Seoul'},d=n.toLocaleDateString('sv-SE',o),tm=n.toLocaleTimeString('sv-SE',o).slice(0,5),i=DT.indexOf(d);
+const nx=i<0?null:D[i][8].find((x,j)=>x[0]>tm&&!st.done[i+'-'+j]);
+h=`旅行第 <b>${i+1}</b> 天（韓國時間 ${tm}）<br>下一個行程：${nx?nx[0]+' '+nx[1]:'今天的行程都完成了'}`}
+else h='旅程結束，歡迎回家！';
+$('#cd').innerHTML=h}
+function art(){return `<svg class="art" viewBox="0 0 320 150" role="img" aria-label="廣安大橋插畫"><rect width="320" height="150" fill="#dcebf7"/><circle cx="250" cy="38" r="20" fill="#fdf0c4"/><rect y="95" width="320" height="55" fill="#7fa8cf"/><g stroke="#1f3a5f" stroke-width="4" fill="none"><path d="M10 88H310"/><path d="M70 88V46M250 88V46"/><path d="M70 46Q160 100 250 46" stroke-width="2"/></g><g class="wv" fill="none" stroke="#fff" stroke-width="3"><path d="M0 112q20-8 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0"/><path d="M0 132q20-8 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0"/></g><path class="gl" d="M40 40q10-10 20 0q10-10 20 0" stroke="#1f3a5f" stroke-width="3" fill="none"/></svg>`}
+function bp(f){return `<div class="card" style="border-left:8px solid var(--navy)"><b>${f[0]}</b> <span class="ex">範例航廈</span><br>星宇航空 ${f[1]}<div class="row" style="font-size:24px;font-weight:700;margin:6px 0"><span>${f[2].slice(0,3)}</span><span style="text-align:center">→</span><span style="text-align:right">${f[3].slice(0,3)}</span></div>${f[2]} ${f[4]} <b>${f[6]}</b><br>${f[3]} ${f[5]} <b>${f[7]}</b><br>飛行 ${f[8]}（當地時間，韓國比台灣快 1 小時）</div>`}
+function rOv(){$('#s0').innerHTML=art()+`<div class="card"><b>釜山九天八夜自由行</b><br>2026/12/26（六）– 2027/1/3（日）<div id="cd" style="font-size:18px;margin-top:6px"></div></div>`+F.map(bp).join('')+BK;cd()}
+let cur=0,rn=0;
+function sd(i){cur=i;rn=0;rDay()}
+function tg(k){st.done[k]=!st.done[k];sv();rDay(1)}
+function rDay(q){const d=D[cur],hs=d[7].map(i=>H[i]);
+const cards=rn?d[9].split('、').map(x=>`<div class="card n it">${x}</div>`).join('')+'<p>雨天備案為範例，可自行替換。</p>':d[8].map((x,j)=>{const k=cur+'-'+j,c=st.done[k];
+return `<div class="card ${x[2]} ${c?'done':''} ${q?'':'it'}" style="animation-delay:${j*60}ms"><label><input type="checkbox" ${c?'checked':''} onchange="tg('${k}')"><b class="nm">${x[0]} ${x[1]}</b></label>${x[4].includes('必去')?'<span class="must">必去</span>':''}<div>${x[4]}</div>${x[3]?`<a class="btn o" style="margin-top:6px" target="_blank" rel="noopener" href="${mp(x[3])}">📍 地圖</a>`:''}</div>`+(x[5]?`<div class="tr">🚇 ${x[5]} <span class="ex">範例</span></div>`:'')}).join('');
+const ex=st.exp[cur]||[],tot=ex.reduce((a,b)=>a+b[1],0);
+$('#s1').innerHTML=`<div class="days">${D.map((x,i)=>`<button class="${i==cur?'on':''}" onclick="sd(${i})">${x[0]}<br>${x[1]}・D${i+1}</button>`).join('')}</div>
+<details class="sum"><summary>${d[2]} ${d[3]}°/${d[4]}°　降雨 ${d[5]}%　<span class="ex">範例</span></summary><p>穿搭：${d[6]}</p>${hs.map(h=>`<p>🏨 ${h.n}<br>${h.a}｜${h.s}　<a href="${mp(h.q)}" target="_blank" rel="noopener">Naver Map</a></p>`).join('')}</details>
+<p><button class="btn ${rn?'':'o'}" onclick="rn=!rn;rDay()">${rn?'☂️ 雨天方案（點此回晴天）':'☀️ 晴天行程（點此看雨天）'}</button></p>${cards}
+<h2>今日花費</h2><div class="card"><div class="row"><input type="text" id="el" placeholder="項目"><input type="number" id="ea" placeholder="韓元"></div><button class="btn" onclick="ae()">新增</button>
+${ex.map((e,i)=>`<div class="row" style="margin-top:6px"><span>${e[0]}</span><span>₩${e[1].toLocaleString()}</span><button class="btn o" onclick="de(${i})">刪除</button></div>`).join('')}
+<p>小計 ₩${tot.toLocaleString()} ≈ NT$${Math.round(tot*st.rate).toLocaleString()}<br>匯率（1 韓元 = NT$）<input type="number" step="0.001" value="${st.rate}" onchange="st.rate=+this.value||0.023;sv();rDay(1)"></p></div>`+BK}
+function ae(){const a=+$('#ea').value;if(!a)return;(st.exp[cur]=st.exp[cur]||[]).push([$('#el').value||'花費',a]);sv();rDay(1)}
+function de(i){st.exp[cur].splice(i,1);sv();rDay(1)}
+function rLs(){const L=(k,t)=>{const a=st[k];return `<h2>${t}</h2><div class="card">${a.map((x,i)=>`<div class="row"><label style="flex:1"><input type="checkbox" ${x[1]?'checked':''} onchange="st.${k}[${i}][1]=this.checked?1:0;sv();rLs()"><span style="${x[1]?'text-decoration:line-through;opacity:.55':''}">${x[0]}</span></label><button class="btn o" onclick="st.${k}.splice(${i},1);sv();rLs()">刪除</button></div>`).join('')}<div class="row" style="margin-top:8px"><input type="text" id="a_${k}" placeholder="新增項目"><button class="btn" onclick="const v=$('#a_${k}').value.trim();if(v){st.${k}.push([v,0]);sv();rLs()}">新增</button></div></div>`};
+const all=st.todo.concat(st.pack),dn=all.filter(x=>x[1]).length,p=all.length?Math.round(dn/all.length*100):0;
+$('#s2').innerHTML=`<div class="card">已完成 ${dn}／${all.length} 項（${p}%）<div class="bar"><i style="width:${p}%"></i></div></div>`+L('todo','行前待辦')+L('pack','行李準備')+BK}
+function fi(k,ph){return `<input type="text" placeholder="${ph}" value="${(st.f[k]||'').replace(/"/g,'&quot;')}" oninput="st.f['${k}']=this.value;sv()">`}
+function rHt(){const all=Object.values(st.exp).flat().reduce((a,b)=>a+b[1],0);
+$('#s3').innerHTML=H.map((h,i)=>`<div class="card n"><b>${h.n}</b> <span class="ex">範例</span><br>${h.d}<br>${h.a}<br>最近車站：${h.s}（${h.w}）<br>入住 ${h.ci}／退房 ${h.co}<br>${fi('bk'+i,'訂房編號')}<a class="btn" target="_blank" rel="noopener" href="${mp(h.q)}">📍 Naver Map</a></div>`).join('')
++'<h2>購物區與退稅</h2>'+SH.map(s=>`<div class="card b"><b>${s[0]}</b><br>${s[1]}</div>`).join('')+'<p>退稅提醒：結帳時出示護照，門檻與流程依店家及當時規定為準，機場退稅請預留時間。</p>'
++`<h2>旅遊資訊速查</h2><div class="card">${fi('rs','餐廳訂位編號')}${fi('ins','保險資料')}<p>🚓 警察 <a href="tel:112">112</a>　🚒 消防／救護 <a href="tel:119">119</a><br>📞 旅遊諮詢（中文）<a href="tel:1330">1330</a></p></div>
+<h2>總支出</h2><div class="card">₩${all.toLocaleString()} ≈ NT$${Math.round(all*st.rate).toLocaleString()}</div>`+BK}
+rOv();rDay(1);rLs();rHt();go(0,1);setInterval(cd,30000);
+</script></body></html>
