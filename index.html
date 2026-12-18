@@ -1,35 +1,50 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FAF7F2">
 <title>釜山九天八夜自由行</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#22303f;--bg:#f6f1e7;--navy:#1f3a5f;--sea:#dcebf7;--yel:#fdf0c4;--pink:#fbdde3;--gray:#e8e6e1;--line:#d9d2c3}
+/* VI：A 釜山港灣 */
+:root{--pri:#0E4C6E;--acc:#FF6F59;--accd:#C9432E;--bg:#FAF7F2;--surf:#fff;--tint:#E4EFF6;--ink:#1B2733;--mut:#5D6977;--line:#E8E1D5;--line2:#B9C7D3;
+--c-s:#2B7BB9;--c-f:#FF6F59;--c-b:#C2557A;--c-n:#8A96A3}
 *{box-sizing:border-box}
-body{margin:0 auto;max-width:640px;padding:12px;background:var(--bg);color:var(--ink);font:400 16px/1.7 'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif}
-h1{font-size:26px;margin:8px 0;line-height:1.3}h2{font-size:20px;margin:18px 0 6px}
-.ex{font-size:13px;background:var(--yel);border:1px solid #e6cf7a;padding:1px 8px;border-radius:10px;font-weight:500;vertical-align:middle}
-.nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
-.nav button{min-height:72px;border-radius:20px;border:2px solid var(--navy);background:#fff;color:var(--navy);font:700 17px/1.3 inherit;font-family:inherit;cursor:pointer}
-.nav button.on{background:var(--navy);color:#fff}
-.nav i{display:block;font-style:normal;font-size:24px}
-.card{border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0;background:#fff}
-.s{background:var(--sea)}.f{background:var(--yel)}.b{background:var(--pink)}.n{background:var(--gray)}
-.btn{min-height:48px;border-radius:14px;border:0;background:var(--navy);color:#fff;padding:0 16px;font:inherit;font-weight:500;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
-.btn.o{background:#fff;color:var(--navy);border:2px solid var(--navy)}
-.days{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px}
-.days button{flex:0 0 78px;min-height:68px;border-radius:14px;border:2px solid var(--navy);background:#fff;font:inherit;font-size:15px;line-height:1.35;cursor:pointer}
-.days .on{background:var(--navy);color:#fff}
-.sum{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;border-bottom:2px solid var(--line)}
-.sum summary{min-height:44px;font-weight:700;cursor:pointer}
-.tr{margin:0 0 0 20px;padding:6px 12px;border-left:3px dashed var(--navy);font-size:15px;color:#4a5866}
+body{margin:0 auto;max-width:640px;padding:12px 12px calc(88px + env(safe-area-inset-bottom));background:var(--bg);color:var(--ink);font:400 16px/1.7 'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;accent-color:var(--pri)}
+h1{font-size:24px;margin:8px 0 12px;line-height:1.3}h2{font-size:19px;margin:20px 0 6px}
+a{color:var(--pri)}
+.ex{font-size:12px;color:var(--mut);background:transparent;border:1px solid var(--line);padding:0 7px;border-radius:10px;font-weight:400;vertical-align:middle;white-space:nowrap}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);background:var(--surf);border-top:1px solid var(--line);padding:4px 0 env(safe-area-inset-bottom);box-shadow:0 -2px 12px rgba(14,76,110,.06)}
+.nav button{min-height:60px;border:0;background:none;color:var(--mut);font:500 13px/1.3 inherit;font-family:inherit;cursor:pointer}
+.nav button.on{color:var(--pri);font-weight:700}
+.nav i{display:block;font-style:normal;font-size:22px;filter:grayscale(1);opacity:.55}
+.nav .on i{filter:none;opacity:1}
+.card{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0;background:var(--surf);position:relative}
+.s{--c:var(--c-s)}.f{--c:var(--c-f)}.b{--c:var(--c-b)}.n{--c:var(--c-n)}
+.card.s,.card.f,.card.b,.card.n{border-left:4px solid var(--c)}
+.tag{font-size:12px;padding:1px 8px;border-radius:10px;background:color-mix(in srgb,var(--c) 16%,#fff);color:var(--ink);font-weight:500;margin-right:6px;white-space:nowrap}
+.btn{min-height:46px;border-radius:12px;border:0;background:var(--pri);color:#fff;padding:0 16px;font:inherit;font-weight:500;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn.del{background:none;color:var(--mut);min-height:44px;min-width:44px;padding:0;justify-content:center;font-size:16px}
+.btn.o{background:var(--surf);color:var(--pri);border:1.5px solid var(--line2)}
+.days{display:flex;gap:8px;overflow-x:auto;padding:6px 0 10px;position:sticky;top:0;z-index:5;background:var(--bg)}
+.days button{flex:0 0 64px;min-height:58px;border-radius:12px;border:1px solid var(--line);background:var(--surf);color:var(--mut);font:inherit;font-size:14px;line-height:1.35;cursor:pointer}
+.days .on{background:var(--pri);border-color:var(--pri);color:#fff;font-weight:700}
+.wx{background:var(--tint);border-radius:14px;padding:10px 14px;margin:4px 0 10px;font-size:14px;color:var(--mut)}
+.wx b{font-size:22px;color:var(--ink);margin-right:8px}
+.wx p{margin:4px 0 0}
+.ev-row{display:grid;grid-template-columns:50px 1fr;gap:8px}
+.tm{font-weight:700;color:var(--pri);padding-top:13px;font-size:15px}
+.ev-row .card{margin:4px 0;padding-right:52px}
+.ev .meta{font-size:14px;color:var(--mut);margin-top:2px}
+.pin{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;background:var(--tint);display:grid;place-items:center;text-decoration:none;font-size:16px}
+.tr{margin:0 0 0 66px;padding:4px 0 4px 12px;border-left:2px dashed var(--line2);font-size:13px;color:var(--mut)}
 .it{animation:pop .45s cubic-bezier(.34,1.4,.64,1) both}
-.must{background:var(--navy);color:#fff;border-radius:10px;padding:0 8px;font-size:13px;margin-left:6px}
+.must{background:var(--accd);color:#fff;border-radius:10px;padding:0 8px;font-size:12px;margin-left:6px;font-weight:500;white-space:nowrap}
 .done .nm{text-decoration:line-through;opacity:.55}
-input[type=checkbox]{width:24px;height:24px;vertical-align:middle;margin-right:8px}
-input[type=text],input[type=number]{font:inherit;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:10px;width:100%;margin:4px 0}
+input[type=checkbox]{width:22px;height:22px;vertical-align:middle;margin:0 8px 0 0}
+input[type=text],input[type=number]{font:inherit;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:10px;width:100%;margin:4px 0;background:var(--surf)}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.row>.btn{flex:0 0 auto}
-.bar{height:14px;background:var(--gray);border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--navy)}
+.bar{height:12px;background:var(--tint);border-radius:8px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--acc)}
 .art{width:100%;height:auto;display:block;border-radius:16px}
 .wv{animation:wave 6s ease-in-out infinite alternate}.gl{animation:fly 9s ease-in-out infinite alternate}
 @keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
@@ -118,11 +133,11 @@ let st={done:{},exp:{},rate:0.023,todo:[['確認護照效期',0],['買釜山 Pas
 try{Object.assign(st,JSON.parse(localStorage.busan))}catch(e){}
 const sv=()=>{try{localStorage.busan=JSON.stringify(st)}catch(e){}};
 const mp=q=>'https://map.naver.com/p/search/'+encodeURIComponent(q);
-const nv=()=>$('#nav').scrollIntoView({behavior:'smooth'});
-const BK='<p><button class="btn o" style="width:100%;justify-content:center" onclick="nv()">↑ 返回主選單</button></p>';
+const nv=()=>scrollTo({top:0,behavior:'smooth'});
+const BK='';const CN={s:'景點',f:'美食',b:'購物',n:'其他'};
 const T=['總覽','每日行程','行前清單','住宿速查'],I=['🏠','🗓️','✅','🏨'];
 $('#nav').innerHTML=T.map((t,i)=>`<button id="n${i}" onclick="go(${i})"><i>${I[i]}</i>${t}</button>`).join('');
-function go(i,q){[0,1,2,3].forEach(k=>{$('#s'+k).hidden=k!=i;$('#n'+k).className=k==i?'on':''});if(!q)nv()}
+function go(i,q){[0,1,2,3].forEach(k=>{$('#s'+k).hidden=k!=i;$('#n'+k).className=k==i?'on':'';$('#n'+k).setAttribute('aria-current',k==i?'page':'false')});if(!q)nv()}
 const DT=D.map((_,i)=>new Date(Date.UTC(2026,11,26+i)).toISOString().slice(0,10));
 const nowD=()=>{const p=new URLSearchParams(location.search).get('now');return p?new Date(p):new Date()};
 function cd(){const n=nowD(),a=new Date('2026-12-26T14:50:00+08:00'),z=new Date('2027-01-03T20:40:00+08:00');let h;
@@ -132,27 +147,27 @@ const nx=i<0?null:D[i][8].find((x,j)=>x[0]>tm&&!st.done[i+'-'+j]);
 h=`旅行第 <b>${i+1}</b> 天（韓國時間 ${tm}）<br>下一個行程：${nx?nx[0]+' '+nx[1]:'今天的行程都完成了'}`}
 else h='旅程結束，歡迎回家！';
 $('#cd').innerHTML=h}
-function art(){return `<svg class="art" viewBox="0 0 320 150" role="img" aria-label="廣安大橋插畫"><rect width="320" height="150" fill="#dcebf7"/><circle cx="250" cy="38" r="20" fill="#fdf0c4"/><rect y="95" width="320" height="55" fill="#7fa8cf"/><g stroke="#1f3a5f" stroke-width="4" fill="none"><path d="M10 88H310"/><path d="M70 88V46M250 88V46"/><path d="M70 46Q160 100 250 46" stroke-width="2"/></g><g class="wv" fill="none" stroke="#fff" stroke-width="3"><path d="M0 112q20-8 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0"/><path d="M0 132q20-8 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0"/></g><path class="gl" d="M40 40q10-10 20 0q10-10 20 0" stroke="#1f3a5f" stroke-width="3" fill="none"/></svg>`}
-function bp(f){return `<div class="card" style="border-left:8px solid var(--navy)"><b>${f[0]}</b> <span class="ex">範例航廈</span><br>星宇航空 ${f[1]}<div class="row" style="font-size:24px;font-weight:700;margin:6px 0"><span>${f[2].slice(0,3)}</span><span style="text-align:center">→</span><span style="text-align:right">${f[3].slice(0,3)}</span></div>${f[2]} ${f[4]} <b>${f[6]}</b><br>${f[3]} ${f[5]} <b>${f[7]}</b><br>飛行 ${f[8]}（當地時間，韓國比台灣快 1 小時）</div>`}
+function art(){return `<svg class="art" viewBox="0 0 320 150" role="img" aria-label="廣安大橋插畫"><rect width="320" height="150" fill="#E4EFF6"/><circle cx="250" cy="38" r="20" fill="#FFB4A6"/><rect y="95" width="320" height="55" fill="#5E97C2"/><g stroke="#0E4C6E" stroke-width="4" fill="none"><path d="M10 88H310"/><path d="M70 88V46M250 88V46"/><path d="M70 46Q160 100 250 46" stroke-width="2"/></g><g class="wv" fill="none" stroke="#fff" stroke-width="3"><path d="M0 112q20-8 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0"/><path d="M0 132q20-8 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0"/></g><path class="gl" d="M40 40q10-10 20 0q10-10 20 0" stroke="#0E4C6E" stroke-width="3" fill="none"/></svg>`}
+function bp(f){return `<div class="card" style="border-left:6px solid var(--acc)"><b>${f[0]}</b> <span class="ex">範例航廈</span><br>星宇航空 ${f[1]}<div class="row" style="font-size:24px;font-weight:700;margin:6px 0"><span>${f[2].slice(0,3)}</span><span style="text-align:center">→</span><span style="text-align:right">${f[3].slice(0,3)}</span></div>${f[2]} ${f[4]} <b>${f[6]}</b><br>${f[3]} ${f[5]} <b>${f[7]}</b><br>飛行 ${f[8]}（當地時間，韓國比台灣快 1 小時）</div>`}
 function rOv(){$('#s0').innerHTML=art()+`<div class="card"><b>釜山九天八夜自由行</b><br>2026/12/26（六）– 2027/1/3（日）<div id="cd" style="font-size:18px;margin-top:6px"></div></div>`+F.map(bp).join('')+BK;cd()}
 let cur=0,rn=0;
 function sd(i){cur=i;rn=0;rDay()}
 function tg(k){st.done[k]=!st.done[k];sv();rDay(1)}
 function rDay(q){const d=D[cur],hs=d[7].map(i=>H[i]);
-const cards=rn?d[9].split('、').map(x=>`<div class="card n it">${x}</div>`).join('')+'<p>雨天備案為範例，可自行替換。</p>':d[8].map((x,j)=>{const k=cur+'-'+j,c=st.done[k];
-return `<div class="card ${x[2]} ${c?'done':''} ${q?'':'it'}" style="animation-delay:${j*60}ms"><label><input type="checkbox" ${c?'checked':''} onchange="tg('${k}')"><b class="nm">${x[0]} ${x[1]}</b></label>${x[4].includes('必去')?'<span class="must">必去</span>':''}<div>${x[4]}</div>${x[3]?`<a class="btn o" style="margin-top:6px" target="_blank" rel="noopener" href="${mp(x[3])}">📍 地圖</a>`:''}</div>`+(x[5]?`<div class="tr">🚇 ${x[5]} <span class="ex">範例</span></div>`:'')}).join('');
+const cards=rn?d[9].split('、').map(x=>`<div class="card n it">${x}</div>`).join('')+'<p class="ex" style="border:0;padding:0">雨天備案為範例，可自行替換。</p>':d[8].map((x,j)=>{const k=cur+'-'+j,c=st.done[k];
+return `<div class="ev-row"><div class="tm">${x[0]}</div><div class="card ev ${x[2]} ${c?'done':''} ${q?'':'it'}" style="animation-delay:${j*60}ms"><label><input type="checkbox" ${c?'checked':''} onchange="tg('${k}')"><b class="nm">${x[1]}</b></label>${x[4].includes('必去')?'<span class="must">必去</span>':''}<div class="meta"><span class="tag">${CN[x[2]]}</span>${x[4].replace(/｜必去/,'')}</div>${x[3]?`<a class="pin" target="_blank" rel="noopener" aria-label="${x[1]} 地圖" href="${mp(x[3])}">📍</a>`:''}</div></div>`+(x[5]?`<div class="tr">🚇 ${x[5]}</div>`:'')}).join('')+'<p class="ex" style="border:0;padding:0">交通時間、預算、營業時間為範例，出發前請再確認。</p>';
 const ex=st.exp[cur]||[],tot=ex.reduce((a,b)=>a+b[1],0);
 $('#s1').innerHTML=`<div class="days">${D.map((x,i)=>`<button class="${i==cur?'on':''}" onclick="sd(${i})">${x[0]}<br>${x[1]}・D${i+1}</button>`).join('')}</div>
-<details class="sum"><summary>${d[2]} ${d[3]}°/${d[4]}°　降雨 ${d[5]}%　<span class="ex">範例</span></summary><p>穿搭：${d[6]}</p>${hs.map(h=>`<p>🏨 ${h.n}<br>${h.a}｜${h.s}　<a href="${mp(h.q)}" target="_blank" rel="noopener">Naver Map</a></p>`).join('')}</details>
+<div class="wx"><b>${d[2]} ${d[3]}° / ${d[4]}°</b>降雨 ${d[5]}% <span class="ex">範例</span><p>👕 ${d[6]}</p>${hs.map(h=>`<p>🏨 ${h.n}｜${h.s}　<a href="${mp(h.q)}" target="_blank" rel="noopener">Naver Map</a></p>`).join('')}</div>
 <p><button class="btn ${rn?'':'o'}" onclick="rn=!rn;rDay()">${rn?'☂️ 雨天方案（點此回晴天）':'☀️ 晴天行程（點此看雨天）'}</button></p>${cards}
 <h2>今日花費</h2><div class="card"><div class="row"><input type="text" id="el" placeholder="項目"><input type="number" id="ea" placeholder="韓元"></div><button class="btn" onclick="ae()">新增</button>
-${ex.map((e,i)=>`<div class="row" style="margin-top:6px"><span>${e[0]}</span><span>₩${e[1].toLocaleString()}</span><button class="btn o" onclick="de(${i})">刪除</button></div>`).join('')}
+${ex.map((e,i)=>`<div class="row" style="margin-top:6px"><span>${e[0]}</span><span>₩${e[1].toLocaleString()}</span><button class="btn del" aria-label="刪除" onclick="de(${i})">✕</button></div>`).join('')}
 <p>小計 ₩${tot.toLocaleString()} ≈ NT$${Math.round(tot*st.rate).toLocaleString()}<br>匯率（1 韓元 = NT$）<input type="number" step="0.001" value="${st.rate}" onchange="st.rate=+this.value||0.023;sv();rDay(1)"></p></div>`+BK}
 function ae(){const a=+$('#ea').value;if(!a)return;(st.exp[cur]=st.exp[cur]||[]).push([$('#el').value||'花費',a]);sv();rDay(1)}
 function de(i){st.exp[cur].splice(i,1);sv();rDay(1)}
-function rLs(){const L=(k,t)=>{const a=st[k];return `<h2>${t}</h2><div class="card">${a.map((x,i)=>`<div class="row"><label style="flex:1"><input type="checkbox" ${x[1]?'checked':''} onchange="st.${k}[${i}][1]=this.checked?1:0;sv();rLs()"><span style="${x[1]?'text-decoration:line-through;opacity:.55':''}">${x[0]}</span></label><button class="btn o" onclick="st.${k}.splice(${i},1);sv();rLs()">刪除</button></div>`).join('')}<div class="row" style="margin-top:8px"><input type="text" id="a_${k}" placeholder="新增項目"><button class="btn" onclick="const v=$('#a_${k}').value.trim();if(v){st.${k}.push([v,0]);sv();rLs()}">新增</button></div></div>`};
+function rLs(){const L=(k,t)=>{const a=st[k];return `<h2>${t}</h2><div class="card">${a.map((x,i)=>`<div class="row"><label style="flex:1"><input type="checkbox" ${x[1]?'checked':''} onchange="st.${k}[${i}][1]=this.checked?1:0;sv();rLs()"><span style="${x[1]?'text-decoration:line-through;opacity:.55':''}">${x[0]}</span></label><button class="btn del" aria-label="刪除" onclick="st.${k}.splice(${i},1);sv();rLs()">✕</button></div>`).join('')}<div class="row" style="margin-top:8px"><input type="text" id="a_${k}" placeholder="新增項目"><button class="btn" onclick="const v=$('#a_${k}').value.trim();if(v){st.${k}.push([v,0]);sv();rLs()}">新增</button></div></div>`};
 const all=st.todo.concat(st.pack),dn=all.filter(x=>x[1]).length,p=all.length?Math.round(dn/all.length*100):0;
-$('#s2').innerHTML=`<div class="card">已完成 ${dn}／${all.length} 項（${p}%）<div class="bar"><i style="width:${p}%"></i></div></div>`+L('todo','行前待辦')+L('pack','行李準備')+BK}
+$('#s2').innerHTML=`<div class="card"><b>已完成 ${dn}／${all.length} 項（${p}%）</b><div class="bar"><i style="width:${p}%"></i></div></div>`+L('todo','行前待辦')+L('pack','行李準備')+BK}
 function fi(k,ph){return `<input type="text" placeholder="${ph}" value="${(st.f[k]||'').replace(/"/g,'&quot;')}" oninput="st.f['${k}']=this.value;sv()">`}
 function rHt(){const all=Object.values(st.exp).flat().reduce((a,b)=>a+b[1],0);
 $('#s3').innerHTML=H.map((h,i)=>`<div class="card n"><b>${h.n}</b> <span class="ex">範例</span><br>${h.d}<br>${h.a}<br>最近車站：${h.s}（${h.w}）<br>入住 ${h.ci}／退房 ${h.co}<br>${fi('bk'+i,'訂房編號')}<a class="btn" target="_blank" rel="noopener" href="${mp(h.q)}">📍 Naver Map</a></div>`).join('')
