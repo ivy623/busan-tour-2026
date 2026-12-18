@@ -47,6 +47,22 @@ input[type=checkbox]{width:22px;height:22px;vertical-align:middle;margin:0 8px 0
 input[type=text],input[type=number]{font:inherit;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:10px;width:100%;margin:4px 0;background:var(--surf)}
 input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.row>.btn{flex:0 0 auto}
+.tels{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tel{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 14px;border-radius:22px;background:var(--tint);color:var(--pri);text-decoration:none;font-weight:500}
+.tel b{font-size:17px}
+.pin svg,.btn svg{width:20px;height:20px;display:block}.btn svg{margin-right:4px}
+/* 按下／滑過回饋 */
+button,a{-webkit-tap-highlight-color:transparent}
+.btn,.days button,.pin,.tel,.nav i{transition:background-color .15s,border-color .15s,color .15s,transform .1s}
+.btn:active{transform:scale(.96);background:#0A3A55}
+.btn.o:active{background:var(--tint);border-color:var(--pri)}
+.btn.del:active{background:#FBE3DF;color:var(--accd)}
+.days button:active{transform:scale(.94);background:var(--tint)}
+.days .on:active{background:#0A3A55}
+.pin:active,.tel:active{transform:scale(.92);background:#C9DDEB}
+.nav button:active i{transform:scale(.86)}
+@media(hover:hover){.btn:hover{background:#0A3A55}.btn.o:hover{background:var(--tint);border-color:var(--pri)}.btn.del:hover{background:#FBE3DF;color:var(--accd)}
+.days button:not(.on):hover{border-color:var(--line2);color:var(--pri)}.nav button:not(.on):hover{color:var(--pri)}.pin:hover,.tel:hover{background:#D3E4EF}}
 .bar{height:12px;background:var(--tint);border-radius:8px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--acc)}
 .art{width:100%;height:auto;display:block;border-radius:16px}
 .wv{animation:wave 6s ease-in-out infinite alternate}.gl{animation:fly 9s ease-in-out infinite alternate}
@@ -137,13 +153,13 @@ try{Object.assign(st,JSON.parse(localStorage.busan))}catch(e){}
 const sv=()=>{try{localStorage.busan=JSON.stringify(st)}catch(e){}};
 const mp=q=>'https://map.naver.com/p/search/'+encodeURIComponent(q);
 const nv=()=>scrollTo({top:0,behavior:'smooth'});
-const BK='';const CN={s:'景點',f:'美食',b:'購物',n:'其他'};
+const BK='';const PIN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5s-7-6-7-11.5a7 7 0 0 1 14 0c0 5.5-7 11.5-7 11.5z" fill="#FF6F59"/><circle cx="12" cy="10" r="2.6" fill="#fff"/></svg>';const CN={s:'景點',f:'美食',b:'購物',n:'其他'};
 const T=['總覽','每日行程','行前清單','住宿速查'],I=['<path class="ac" d="M10 14h4v6.5h-4z"/><path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9v11h4.5v-6h4v6h4.5V9"/>',
 '<path class="ac" d="M3.5 7.5A2.5 2.5 0 0 1 6 5h12a2.5 2.5 0 0 1 2.5 2.5V10h-17z"/><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h2M14 14h2M8 17h2"/>',
 '<circle class="ac" cx="12" cy="13.5" r="4.6"/><path d="M9 3.5h6v3H9z"/><path d="M8.5 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-1.5"/><path d="m8.5 13.5 2.5 2.5 4.5-5"/>',
 '<path class="ac" d="M10.5 9.5H18a3 3 0 0 1 3 3V15h-10.5z"/><path d="M3 19V6M3 15h18v4M21 15v-2.5a3 3 0 0 0-3-3h-7.5V15"/><circle cx="6.8" cy="11.5" r="1.9"/>'].map(d=>`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`);
 $('#nav').innerHTML=T.map((t,i)=>`<button id="n${i}" onclick="go(${i})"><i>${I[i]}</i>${t}</button>`).join('');
-function go(i,q){[0,1,2,3].forEach(k=>{$('#s'+k).hidden=k!=i;$('#n'+k).className=k==i?'on':'';$('#n'+k).setAttribute('aria-current',k==i?'page':'false')});if(!q)nv()}
+function go(i,q){[0,1,2,3].forEach(k=>{$('#s'+k).hidden=k!=i;$('#n'+k).className=k==i?'on':'';$('#n'+k).setAttribute('aria-current',k==i?'page':'false')});if(i==1)ctr();if(i==3)rHt();if(!q)nv()}
 const DT=D.map((_,i)=>new Date(Date.UTC(2026,11,26+i)).toISOString().slice(0,10));
 const nowD=()=>{const p=new URLSearchParams(location.search).get('now');return p?new Date(p):new Date()};
 function cd(){const n=nowD(),a=new Date('2026-12-26T14:50:00+08:00'),z=new Date('2027-01-03T20:40:00+08:00');let h;
@@ -155,30 +171,33 @@ else h='旅程結束，歡迎回家！';
 $('#cd').innerHTML=h}
 function art(){return `<svg class="art" viewBox="0 0 320 150" role="img" aria-label="廣安大橋插畫"><rect width="320" height="150" fill="#E4EFF6"/><circle cx="250" cy="38" r="20" fill="#FFB4A6"/><rect y="95" width="320" height="55" fill="#5E97C2"/><g stroke="#0E4C6E" stroke-width="4" fill="none"><path d="M10 88H310"/><path d="M70 88V46M250 88V46"/><path d="M70 46Q160 100 250 46" stroke-width="2"/></g><g class="wv" fill="none" stroke="#fff" stroke-width="3"><path d="M0 112q20-8 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0"/><path d="M0 132q20-8 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0"/></g><path class="gl" d="M40 40q10-10 20 0q10-10 20 0" stroke="#0E4C6E" stroke-width="3" fill="none"/></svg>`}
 function bp(f){return `<div class="card" style="border-left:6px solid var(--acc)"><b>${f[0]}</b> <span class="ex">範例航廈</span><br>星宇航空 ${f[1]}<div class="row" style="font-size:24px;font-weight:700;margin:6px 0"><span>${f[2].slice(0,3)}</span><span style="text-align:center">→</span><span style="text-align:right">${f[3].slice(0,3)}</span></div>${f[2]} ${f[4]} <b>${f[6]}</b><br>${f[3]} ${f[5]} <b>${f[7]}</b><br>飛行 ${f[8]}（當地時間，韓國比台灣快 1 小時）</div>`}
-function rOv(){$('#s0').innerHTML=art()+`<div class="card"><b>釜山九天八夜自由行</b><br>2026/12/26（六）– 2027/1/3（日）<div id="cd" style="font-size:18px;margin-top:6px"></div></div>`+F.map(bp).join('')+BK;cd()}
-let cur=0,rn=0;
-function sd(i){cur=i;rn=0;rDay()}
+function rOv(){$('#s0').innerHTML=art()+`<div class="card"><b>2026/12/26（六）– 2027/1/3（日）</b><div id="cd" style="font-size:18px;margin-top:6px"></div></div>`+F.map(bp).join('')+BK;cd()}
+const TI=DT.indexOf(nowD().toLocaleDateString('sv-SE',{timeZone:'Asia/Seoul'}));let cur=TI<0?0:TI,rn=0;
+function ctr(sm){const z=$('.days'),o=z&&z.querySelector('.on');if(o&&z.clientWidth)z.scrollTo({left:o.offsetLeft-z.offsetLeft-(z.clientWidth-o.offsetWidth)/2,behavior:sm?'smooth':'auto'})}
+function sd(i){cur=i;rn=0;rDay();ctr(1)}
 function tg(k){st.done[k]=!st.done[k];sv();rDay(1)}
-function rDay(q){const d=D[cur],hs=d[7].map(i=>H[i]);
+function rDay(q){const d=D[cur],hs=d[7].map(i=>H[i]),sl=$('.days')?.scrollLeft||0;
 const cards=rn?d[9].split('、').map(x=>`<div class="card n it">${x}</div>`).join('')+'<p class="ex" style="border:0;padding:0">雨天備案為範例，可自行替換。</p>':d[8].map((x,j)=>{const k=cur+'-'+j,c=st.done[k];
-return `<div class="ev-row"><div class="tm">${x[0]}</div><div class="card ev ${x[2]} ${c?'done':''} ${q?'':'it'}" style="animation-delay:${j*60}ms"><label><input type="checkbox" ${c?'checked':''} onchange="tg('${k}')"><b class="nm">${x[1]}</b></label>${x[4].includes('必去')?'<span class="must">必去</span>':''}<div class="meta"><span class="tag">${CN[x[2]]}</span>${x[4].replace(/｜必去/,'')}</div>${x[3]?`<a class="pin" target="_blank" rel="noopener" aria-label="${x[1]} 地圖" href="${mp(x[3])}">📍</a>`:''}</div></div>`+(x[5]?`<div class="tr">🚇 ${x[5]}</div>`:'')}).join('')+'<p class="ex" style="border:0;padding:0">交通時間、預算、營業時間為範例，出發前請再確認。</p>';
+return `<div class="ev-row"><div class="tm">${x[0]}</div><div class="card ev ${x[2]} ${c?'done':''} ${q?'':'it'}" style="animation-delay:${j*60}ms"><label><input type="checkbox" ${c?'checked':''} onchange="tg('${k}')"><b class="nm">${x[1]}</b></label>${x[4].includes('必去')?'<span class="must">必去</span>':''}<div class="meta"><span class="tag">${CN[x[2]]}</span>${x[4].replace(/｜必去/,'')}</div>${x[3]?`<a class="pin" target="_blank" rel="noopener" aria-label="${x[1]} 地圖" href="${mp(x[3])}">${PIN}</a>`:''}</div></div>`+(x[5]?`<div class="tr">🚇 ${x[5]}</div>`:'')}).join('')+'<p class="ex" style="border:0;padding:0">交通時間、預算、營業時間為範例，出發前請再確認。</p>';
 const ex=st.exp[cur]||[],tot=ex.reduce((a,b)=>a+b[1],0);
-$('#s1').innerHTML=`<div class="days">${D.map((x,i)=>`<button class="${i==cur?'on':''}" onclick="sd(${i})">${x[0]}<br>${x[1]}・D${i+1}</button>`).join('')}</div>
+$('#s1').innerHTML=`<div class="days">${D.map((x,i)=>`<button class="${i==cur?'on':''}" onclick="sd(${i})"${i==cur?' aria-current="date"':''}>${x[0]}<br>${x[1]}・D${i+1}${i==TI?' 今天':''}</button>`).join('')}</div>
 <div class="wx"><b>${d[2]} ${d[3]}° / ${d[4]}°</b>降雨 ${d[5]}% <span class="ex">範例</span><p>👕 ${d[6]}</p>${hs.map(h=>`<p>🏨 ${h.n}｜${h.s}　<a href="${mp(h.q)}" target="_blank" rel="noopener">Naver Map</a></p>`).join('')}</div>
 <p><button class="btn ${rn?'':'o'}" onclick="rn=!rn;rDay()">${rn?'☂️ 雨天方案（點此回晴天）':'☀️ 晴天行程（點此看雨天）'}</button></p>${cards}
-<h2>今日花費</h2><div class="card"><div class="row"><input type="text" id="el" placeholder="項目"><input type="number" id="ea" placeholder="韓元"></div><button class="btn" onclick="ae()">新增</button>
+<h2>今日花費</h2><div class="card"><div class="row"><input type="text" id="el" placeholder="項目" enterkeyhint="next"><input type="number" id="ea" placeholder="韓元" inputmode="numeric" enterkeyhint="done" onkeydown="if(event.key=='Enter')ae()"><button class="btn" onclick="ae()">新增</button></div>
 ${ex.map((e,i)=>`<div class="row" style="margin-top:6px"><span>${e[0]}</span><span>₩${e[1].toLocaleString()}</span><button class="btn del" aria-label="刪除" onclick="de(${i})">✕</button></div>`).join('')}
-<p>小計 ₩${tot.toLocaleString()} ≈ NT$${Math.round(tot*st.rate).toLocaleString()}<br>匯率（1 韓元 = NT$）<input type="number" step="0.001" value="${st.rate}" onchange="st.rate=+this.value||0.023;sv();rDay(1)"></p></div>`+BK}
-function ae(){const a=+$('#ea').value;if(!a)return;(st.exp[cur]=st.exp[cur]||[]).push([$('#el').value||'花費',a]);sv();rDay(1)}
-function de(i){st.exp[cur].splice(i,1);sv();rDay(1)}
-function rLs(){const L=(k,t)=>{const a=st[k];return `<h2>${t}</h2><div class="card">${a.map((x,i)=>`<div class="row"><label style="flex:1"><input type="checkbox" ${x[1]?'checked':''} onchange="st.${k}[${i}][1]=this.checked?1:0;sv();rLs()"><span style="${x[1]?'text-decoration:line-through;opacity:.55':''}">${x[0]}</span></label><button class="btn del" aria-label="刪除" onclick="st.${k}.splice(${i},1);sv();rLs()">✕</button></div>`).join('')}<div class="row" style="margin-top:8px"><input type="text" id="a_${k}" placeholder="新增項目"><button class="btn" onclick="const v=$('#a_${k}').value.trim();if(v){st.${k}.push([v,0]);sv();rLs()}">新增</button></div></div>`};
+<p>小計 ₩${tot.toLocaleString()} ≈ NT$${Math.round(tot*st.rate).toLocaleString()}<br>匯率（1 韓元 = NT$）<input type="number" step="0.001" value="${st.rate}" inputmode="decimal" onchange="st.rate=+this.value||0.023;sv();rDay(1)"></p></div>`+BK;$('.days').scrollLeft=sl}
+function ae(){const a=+$('#ea').value;if(!a){$('#ea').focus();return}(st.exp[cur]=st.exp[cur]||[]).push([$('#el').value||'花費',a]);sv();rDay(1)}
+function de(i){const e=st.exp[cur][i];if(!confirm(`刪除「${e[0]} ₩${e[1].toLocaleString()}」？`))return;st.exp[cur].splice(i,1);sv();rDay(1)}
+function dl(k,i){if(!confirm(`刪除「${st[k][i][0]}」？`))return;st[k].splice(i,1);sv();rLs()}
+function al(k){const v=$('#a_'+k).value.trim();if(v){st[k].push([v,0]);sv();rLs();$('#a_'+k).focus()}}
+function rLs(){const L=(k,t)=>{const a=st[k];return `<h2>${t}</h2><div class="card">${a.map((x,i)=>`<div class="row"><label style="flex:1"><input type="checkbox" ${x[1]?'checked':''} onchange="st.${k}[${i}][1]=this.checked?1:0;sv();rLs()"><span style="${x[1]?'text-decoration:line-through;opacity:.55':''}">${x[0]}</span></label><button class="btn del" aria-label="刪除" onclick="dl('${k}',${i})">✕</button></div>`).join('')}<div class="row" style="margin-top:8px"><input type="text" id="a_${k}" placeholder="新增項目" enterkeyhint="done" onkeydown="if(event.key=='Enter')al('${k}')"><button class="btn" onclick="al('${k}')">新增</button></div></div>`};
 const all=st.todo.concat(st.pack),dn=all.filter(x=>x[1]).length,p=all.length?Math.round(dn/all.length*100):0;
 $('#s2').innerHTML=`<div class="card"><b>已完成 ${dn}／${all.length} 項（${p}%）</b><div class="bar"><i style="width:${p}%"></i></div></div>`+L('todo','行前待辦')+L('pack','行李準備')+BK}
 function fi(k,ph){return `<input type="text" placeholder="${ph}" value="${(st.f[k]||'').replace(/"/g,'&quot;')}" oninput="st.f['${k}']=this.value;sv()">`}
 function rHt(){const all=Object.values(st.exp).flat().reduce((a,b)=>a+b[1],0);
-$('#s3').innerHTML=H.map((h,i)=>`<div class="card n"><b>${h.n}</b> <span class="ex">範例</span><br>${h.d}<br>${h.a}<br>最近車站：${h.s}（${h.w}）<br>入住 ${h.ci}／退房 ${h.co}<br>${fi('bk'+i,'訂房編號')}<a class="btn" target="_blank" rel="noopener" href="${mp(h.q)}">📍 Naver Map</a></div>`).join('')
+$('#s3').innerHTML=H.map((h,i)=>`<div class="card n"><b>${h.n}</b> <span class="ex">範例</span><br>${h.d}<br>${h.a}<br>最近車站：${h.s}（${h.w}）<br>入住 ${h.ci}／退房 ${h.co}<br>${fi('bk'+i,'訂房編號')}<a class="btn o" target="_blank" rel="noopener" href="${mp(h.q)}">${PIN}Naver Map</a></div>`).join('')
 +'<h2>購物區與退稅</h2>'+SH.map(s=>`<div class="card b"><b>${s[0]}</b><br>${s[1]}</div>`).join('')+'<p>退稅提醒：結帳時出示護照，門檻與流程依店家及當時規定為準，機場退稅請預留時間。</p>'
-+`<h2>旅遊資訊速查</h2><div class="card">${fi('rs','餐廳訂位編號')}${fi('ins','保險資料')}<p>🚓 警察 <a href="tel:112">112</a>　🚒 消防／救護 <a href="tel:119">119</a><br>📞 旅遊諮詢（中文）<a href="tel:1330">1330</a></p></div>
++`<h2>旅遊資訊速查</h2><div class="card">${fi('rs','餐廳訂位編號')}${fi('ins','保險資料')}<div class="tels"><a class="tel" href="tel:112">🚓 警察 <b>112</b></a><a class="tel" href="tel:119">🚒 消防／救護 <b>119</b></a><a class="tel" href="tel:1330">📞 旅遊諮詢（中文）<b>1330</b></a></div></div>
 <h2>總支出</h2><div class="card">₩${all.toLocaleString()} ≈ NT$${Math.round(all*st.rate).toLocaleString()}</div>`+BK}
 rOv();rDay(1);rLs();rHt();go(0,1);setInterval(cd,30000);
 </script></body></html>
