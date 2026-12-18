@@ -3,6 +3,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FAF7F2">
 <title>釜山九天八夜自由行</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="釜山旅行">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* VI：A 釜山港灣 */
@@ -47,6 +54,7 @@ input[type=checkbox]{width:22px;height:22px;vertical-align:middle;margin:0 8px 0
 input[type=text],input[type=number]{font:inherit;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:10px;width:100%;margin:4px 0;background:var(--surf)}
 input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.row>.btn{flex:0 0 auto}
+.off{font-size:13px;font-weight:500;color:#fff;background:var(--mut);border-radius:12px;padding:1px 10px;vertical-align:middle;white-space:nowrap}
 .tels{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .tel{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 14px;border-radius:22px;background:var(--tint);color:var(--pri);text-decoration:none;font-weight:500}
 .tel b{font-size:17px}
@@ -71,7 +79,7 @@ button,a{-webkit-tap-highlight-color:transparent}
 @keyframes fly{to{transform:translate(30px,-8px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style></head><body>
-<h1>釜山九天八夜自由行</h1>
+<h1>釜山九天八夜自由行 <span class="off" id="off" hidden>離線中</span></h1>
 <div class="nav" id="nav"></div>
 <section id="s0"></section><section id="s1" hidden></section><section id="s2" hidden></section><section id="s3" hidden></section>
 <script>
@@ -193,4 +201,8 @@ $('#s3').innerHTML=H.map((h,i)=>`<div class="card n"><b>${h.n}</b><br>${h.d}<br>
 +'<h2>購物區與退稅</h2>'+SH.map(s=>`<div class="card b"><b>${s[0]}</b><br>${s[1]}</div>`).join('')+'<p>退稅提醒：結帳時出示護照，門檻與流程依店家及當時規定為準，機場退稅請預留時間。</p>'
 +`<h2>旅遊資訊速查</h2><div class="card">${fi('rs','餐廳訂位編號')}${fi('ins','保險資料')}<div class="tels"><a class="tel" href="tel:112">🚓 警察 <b>112</b></a><a class="tel" href="tel:119">🚒 消防／救護 <b>119</b></a><a class="tel" href="tel:1330">📞 旅遊諮詢（中文）<b>1330</b></a></div></div>`+BK}
 rOv();rDay(1);rLs();rHt();go(0,1);setInterval(cd,30000);
+/* 離線功能 */
+const ol=()=>{$('#off').hidden=navigator.onLine};addEventListener('online',ol);addEventListener('offline',ol);ol();
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 </script></body></html>
