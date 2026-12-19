@@ -1,208 +1,866 @@
 <!DOCTYPE html>
-<html lang="zh-Hant"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#FAF7F2">
-<title>釜山九天八夜自由行</title>
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon-192.png" type="image/png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="釜山旅行">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-/* VI：A 釜山港灣 */
-:root{--pri:#0E4C6E;--acc:#FF6F59;--accd:#C9432E;--bg:#FAF7F2;--surf:#fff;--tint:#E4EFF6;--ink:#1B2733;--mut:#5D6977;--line:#E8E1D5;--line2:#B9C7D3;
---c-s:#2B7BB9;--c-f:#FF6F59;--c-b:#C2557A;--c-n:#8A96A3}
-*{box-sizing:border-box}
-body{margin:0 auto;max-width:640px;padding:12px 12px calc(88px + env(safe-area-inset-bottom));background:var(--bg);color:var(--ink);font:400 16px/1.7 'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;accent-color:var(--pri)}
-h1{font-size:24px;margin:8px 0 12px;line-height:1.3}h2{font-size:19px;margin:20px 0 6px}
-a{color:var(--pri)}
-.ex{font-size:12px;color:var(--mut);background:transparent;border:1px solid var(--line);padding:0 7px;border-radius:10px;font-weight:400;vertical-align:middle;white-space:nowrap}
-.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);background:var(--surf);border-top:1px solid var(--line);padding:4px 0 env(safe-area-inset-bottom);box-shadow:0 -2px 12px rgba(14,76,110,.06)}
-.nav button{min-height:62px;border:0;background:none;color:var(--mut);font:500 12px/1.3 inherit;font-family:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;-webkit-tap-highlight-color:transparent}
-.nav button.on{color:var(--pri);font-weight:700}
-.nav i{display:grid;place-items:center;width:56px;height:30px}
-.nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.nav .ac{fill:#CDD4DA;stroke:none;transition:fill .2s}
-.nav .on .ac{fill:var(--acc)}
-.nav .on svg{stroke-width:2}
-.card{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0;background:var(--surf);position:relative}
-.s{--c:var(--c-s)}.f{--c:var(--c-f)}.b{--c:var(--c-b)}.n{--c:var(--c-n)}
-.card.s,.card.f,.card.b,.card.n{border-left:4px solid var(--c)}
-.tag{font-size:12px;padding:1px 8px;border-radius:10px;background:color-mix(in srgb,var(--c) 16%,#fff);color:var(--ink);font-weight:500;margin-right:6px;white-space:nowrap}
-.btn{min-height:46px;border-radius:12px;border:0;background:var(--pri);color:#fff;padding:0 16px;font:inherit;font-weight:500;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
-.btn.del{background:none;color:var(--mut);min-height:44px;min-width:44px;padding:0;justify-content:center;font-size:16px}
-.btn.o{background:var(--surf);color:var(--pri);border:1.5px solid var(--line2)}
-.days{display:flex;gap:8px;overflow-x:auto;padding:6px 0 10px;position:sticky;top:0;z-index:5;background:var(--bg)}
-.days button{flex:0 0 64px;min-height:58px;border-radius:12px;border:1px solid var(--line);background:var(--surf);color:var(--mut);font:inherit;font-size:14px;line-height:1.35;cursor:pointer}
-.days .on{background:var(--pri);border-color:var(--pri);color:#fff;font-weight:700}
-.wx{background:var(--tint);border-radius:14px;padding:10px 14px;margin:4px 0 10px;font-size:14px;color:var(--mut)}
-.wx b{font-size:22px;color:var(--ink);margin-right:8px}
-.wx p{margin:4px 0 0}
-.ev-row{display:grid;grid-template-columns:50px 1fr;gap:8px}
-.tm{font-weight:700;color:var(--pri);padding-top:13px;font-size:15px}
-.ev-row .card{margin:4px 0;padding-right:52px}
-.ev .meta{font-size:14px;color:var(--mut);margin-top:2px}
-.pin{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;background:var(--tint);display:grid;place-items:center;text-decoration:none;font-size:16px}
-.tr{margin:0 0 0 66px;padding:4px 0 4px 12px;border-left:2px dashed var(--line2);font-size:13px;color:var(--mut)}
-.it{animation:pop .45s cubic-bezier(.34,1.4,.64,1) both}
-.must{background:var(--accd);color:#fff;border-radius:10px;padding:0 8px;font-size:12px;margin-left:6px;font-weight:500;white-space:nowrap}
-.done .nm{text-decoration:line-through;opacity:.55}
-input[type=checkbox]{width:22px;height:22px;vertical-align:middle;margin:0 8px 0 0}
-input[type=text],input[type=number]{font:inherit;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:10px;width:100%;margin:4px 0;background:var(--surf)}
-input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.row>.btn{flex:0 0 auto}
-.off{font-size:13px;font-weight:500;color:#fff;background:var(--mut);border-radius:12px;padding:1px 10px;vertical-align:middle;white-space:nowrap}
-.tels{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.tel{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 14px;border-radius:22px;background:var(--tint);color:var(--pri);text-decoration:none;font-weight:500}
-.tel b{font-size:17px}
-.pin svg,.btn svg{width:20px;height:20px;display:block}.btn svg{margin-right:4px}
-/* 按下／滑過回饋 */
-button,a{-webkit-tap-highlight-color:transparent}
-.btn,.days button,.pin,.tel,.nav i{transition:background-color .15s,border-color .15s,color .15s,transform .1s}
-.btn:active{transform:scale(.96);background:#0A3A55}
-.btn.o:active{background:var(--tint);border-color:var(--pri)}
-.btn.del:active{background:#FBE3DF;color:var(--accd)}
-.days button:active{transform:scale(.94);background:var(--tint)}
-.days .on:active{background:#0A3A55}
-.pin:active,.tel:active{transform:scale(.92);background:#C9DDEB}
-.nav button:active i{transform:scale(.86)}
-@media(hover:hover){.btn:hover{background:#0A3A55}.btn.o:hover{background:var(--tint);border-color:var(--pri)}.btn.del:hover{background:#FBE3DF;color:var(--accd)}
-.days button:not(.on):hover{border-color:var(--line2);color:var(--pri)}.nav button:not(.on):hover{color:var(--pri)}.pin:hover,.tel:hover{background:#D3E4EF}}
-.bar{height:12px;background:var(--tint);border-radius:8px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--acc)}
-.art{width:100%;height:auto;display:block;border-radius:16px}
-.wv{animation:wave 6s ease-in-out infinite alternate}.gl{animation:fly 9s ease-in-out infinite alternate}
-@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
-@keyframes wave{to{transform:translateX(-24px)}}
-@keyframes fly{to{transform:translate(30px,-8px)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-</style></head><body>
-<h1>釜山九天八夜自由行 <span class="off" id="off" hidden>離線中</span></h1>
-<div class="nav" id="nav"></div>
-<section id="s0"></section><section id="s1" hidden></section><section id="s2" hidden></section><section id="s3" hidden></section>
-<script>
-/* ===== 資料區：之後只要改這裡 ===== */
-// 航班：[標題,班機,出發地,目的地,出發航廈,抵達航廈,起飛(當地),抵達(當地),飛行時數]（航廈、時數為範例）
-const F=[['去程 12/26（六）','JX902','TPE 桃園','PUS 金海','T1','國際線航廈','14:50','17:55','約 2 小時 5 分'],
-['回程 1/3（日）','JX903','PUS 金海','TPE 桃園','國際線航廈','T1','18:55','20:40','約 2 小時 45 分']];
-// 住宿（地址、車站、步行、編號皆為範例，請替換）
-const H=[{n:'西面 gemstay 飯店',a:'釜山 釜山鎮區 西面',s:'西面站',w:'步行約 5 分',ci:'15:00',co:'11:00',q:'서면 젬스테이',d:'12/26–12/31'},
-{n:'廣安里 海洋2天堂飯店',a:'釜山 水營區 廣安里',s:'廣安站',w:'步行約 10 分',ci:'16:00',co:'12:00',q:'광안리 오션투헤븐',d:'12/31–1/3'}];
-// 每日：[日期,星期,天氣圖示,高溫,低溫,降雨%,穿搭,住宿編號,[行程],雨天方案]
-// 行程：[時間,名稱,類型(s景點 f美食 b購物 n其他),地圖搜尋字,說明,到下一站的交通]（交通、預算、營業時間皆為範例）
-const D=[
-['12/26','六','☁️',9,2,20,'厚外套、圍巾',[0],[
-['14:50','星宇 JX902 桃園→金海','n','김해국제공항','17:55 抵達（當地時間）',''],
-['18:30','買釜山 Pass、交通卡儲值','n','김해국제공항','機場售票機或便利商店','輕軌→沙上站轉 2 號線→西面｜約 55 分'],
-['20:00','味讚王烤肉 或 83獬豸','f','서면 83해치','烤肉｜招牌豬五花｜₩25,000／人｜CatchTable 先取號','']],'西面地下商街、樂天百貨'],
-['12/27','日','⛅',8,1,30,'外套；Arte 穿淺色衣服',[0],[
-['08:30','釜田市場早餐','f','부전시장','市場小吃｜₩8,000','步行 12 分｜約 900 公尺'],
-['09:30','田浦咖啡街','s','전포카페거리','停留約 1 小時','公車＋地鐵｜約 70 分'],
-['11:00','Arte Museum（釜山 Pass）','s','아르떼뮤지엄 부산','停留約 1.5 小時｜必去','計程車｜約 30 分'],
-['13:00','明星一隻雞','f','명성일마리닭','雞鍋｜₩20,000／人｜避開尖峰','地鐵＋步行｜約 40 分'],
-['15:00','影島・白淺灘文化村','s','흰여울문화마을','停留約 2 小時','計程車｜約 15 分'],
-['17:30','Age 海景咖啡（至 21:00，太晚就捨棄）','f','영도 카페 Age','咖啡｜₩7,000','計程車｜約 15 分'],
-['19:00','松島跨海纜車（視天氣）','s','송도해상케이블카','停留約 1 小時','']],'釜山博物館、Lotte 百貨'],
-['12/28','一','🌤',9,2,10,'一般外套',[0],[
-['08:30','札嘎其市場海鮮早餐','f','자갈치시장','海鮮、烤魚｜₩15,000','公車＋地鐵｜約 40 分'],
-['10:30','甘川洞文化村','s','감천문화마을','停留約 2.5 小時｜必去','公車＋地鐵｜約 35 分'],
-['13:00','密陽血腸豬肉湯飯','f','밀양돼지국밥','豬肉湯飯｜₩10,000','步行 10 分'],
-['14:30','南浦洞','b','남포동','美妝、服飾｜營業約 10:00–22:00｜退稅門檻依店家規定','步行 10 分｜約 800 公尺'],
-['18:30','富平罐頭市場','f','부평깡통시장','夜市小吃｜₩10,000','']],'樂天百貨、國際市場'],
-['12/29','二','☁️',9,3,30,'防風外套',[0],[
-['09:00','大海鮑魚粥（先取號）','f','미포 대해전복죽','鮑魚粥｜₩18,000｜先取號','步行 5 分'],
-['10:15','自然島鹽可頌','f','자연도소금빵','鹽可頌｜₩4,000','步行 5 分'],
-['11:00','膠囊列車（11:00–11:30 搭）→青沙浦','s','청사포','約 30 分','步行 15 分｜約 1 公里'],
-['12:30','青沙埔天空步道','s','청사포 다릿돌전망대','停留約 40 分','Uber／計程車｜約 25 分'],
-['14:00','海東龍宮寺','s','해동용궁사','停留約 1.5 小時｜必去','Uber／計程車｜約 20 分'],
-['16:00','Skyline Luge 滑車（最晚 18:00）','s','스카이라인루지 부산','停留約 1.5 小時｜趁天黑前','計程車至松亭站｜約 15 分'],
-['18:00','海岸列車（松亭，末班 18:30）','s','송정역','天氣不佳或太晚就直接搭地鐵','地鐵｜約 50 分'],
-['19:30','西面烤肉／豬肉湯飯，或味高烤肉','f','미고 연산','味高：蓮山站 1 號線 123／3 號線 305','']],'海雲台新世界百貨、水族館'],
-['12/30','三','🌤',8,0,10,'多層保暖',[0],[
-['08:30','高速巴士前往慶州','n','경주고속버스터미널','車程約 1 小時 10 分','步行／計程車｜約 10 分'],
-['10:00','借韓服・月精橋拍照','s','월정교','停留約 1.5 小時','步行 15 分｜約 1 公里'],
-['12:30','新羅製麵','f','신라제면','刀削麵｜₩10,000','步行 10 分'],
-['14:00','大陵苑・皇理團路・瞻星台','s','대릉원','停留約 3 小時｜必去','步行 20 分｜約 1.5 公里'],
-['17:30','獵奇辣炒年糕','f','엽기떡볶이 경주','辣炒年糕｜₩15,000','步行／計程車｜約 15 分'],
-['19:00','月精橋、東宮夜景','s','동궁과 월지','停留約 1.5 小時｜必去','高速巴士回釜山｜請確認末班車']],'慶州國立博物館、咖啡廳'],
-['12/31','四','☁️',8,1,20,'保暖；Spa 帶泳衣毛巾',[0,1],[
-['08:30','EGG DROP（西面樂天後門店）','f','에그드랍 서면','吐司三明治｜₩6,000','步行 10 分'],
-['10:30','退房、寄放行李（11:00 前）','n','서면 젬스테이','','步行／地鐵｜約 10 分'],
-['11:00','RUNNING MAN 體驗館','s','런닝맨 체험관 부산','停留約 1.5 小時','取行李寄放新飯店｜約 45 分'],
-['13:30','海雲台新世界百貨・Spa Land','b','센텀시티 신세계 스파랜드','停留約 3 小時｜退稅依店家規定','計程車｜約 20 分'],
-['16:00','廣安里海洋2天堂飯店入住','n','광안리 오션투헤븐','16:00 入住','步行 10 分'],
-['18:00','水邊最高豬肉湯飯','f','수변최고돼지국밥','豬肉湯飯｜₩10,000','步行 10 分'],
-['20:00','NongChukSan Mart 買葡萄','b','농축산마트 광안쌍용점','跨年葡萄 🍇｜請確認營業時間','步行回飯店'],
-['23:30','房內跨年看煙火、無人機','n','광안리해수욕장','以官方公告為準','']],'新世界百貨、Spa Land'],
-['1/1','五','🌤',7,0,10,'保暖',[1],[
-['10:00','醫美 JRYN（尚未預約）','n','JRYN','待預約｜元旦可能休診','計程車＋地鐵｜約 30 分'],
-['13:00','南浦洞・BIFF 廣場','b','BIFF광장','小吃、美妝｜元旦店家可能休息','步行 10 分'],
-['15:00','樂天超市・國際市場看棉被','b','국제시장','棉被、零食｜營業時間請確認','地鐵＋步行｜約 40 分'],
-['18:00','廣安里散步','s','광안리해수욕장','夜景、廣安大橋','']],'樂天百貨、咖啡廳'],
-['1/2','六','⛅',8,1,20,'保暖',[1],[
-['09:00','海雲台傳統市場（糖餅）','f','해운대시장','糖餅｜₩3,000','步行 15 分'],
-['10:30','海雲台米飛兔・ept 鞋店','b','해운대 미피','營業約 10:30–20:00','公車／計程車｜約 15 分'],
-['12:30','31cm 海鮮刀削麵','f','해운대 31cm 칼국수','刀削麵｜₩12,000','計程車｜約 20 分'],
-['14:00','The Sky・海月展望台','s','해월전망대','停留約 2 小時｜必去','計程車｜約 20 分'],
-['16:30','伴手禮：Busan BADA Sand-Land、Keveren House','b','부산 해운대구 우동1로20번길 21','禮品、餅乾','計程車回廣安里｜約 25 分'],
-['19:00','無人機表演','s','광안리해수욕장','以官方公告為準','']],'新世界百貨、海雲台室內市場'],
-['1/3','日','☁️',7,1,10,'保暖',[1],[
-['10:00','廣安里早午餐 working holiday','f','워킹홀리데이 광안리','早午餐｜₩15,000','步行 10 分'],
-['12:00','退房，廣安里散步','n','광안리','12:00 前退房','計程車／機場巴士｜約 50 分'],
-['15:30','提早到機場辦退稅','b','김해국제공항','請預留約 1 小時','']
-,['18:55','星宇 JX903 金海→桃園','n','김해국제공항','20:40 抵達（當地時間）','']],'咖啡廳、書店']];
-const SH=[['西面','樂天百貨、地下商街｜零食、美妝'],['南浦洞','BIFF、國際市場｜美妝、棉被、小吃'],['海雲台','新世界百貨、市場｜糖餅、禮品'],['廣安里','海邊商圈｜文創小物、咖啡']];
-/* ===== 程式 ===== */
-const $=s=>document.querySelector(s);
-let st={done:{},exp:{},rate:0.023,todo:[['確認護照效期',0],['買釜山 Pass、eSIM',0],['下載 Naver Map',0],['CatchTable 取號',0]],pack:[['護照',0],['手機充電器',0],['暖暖包',0],['保暖外套',0],['韓元現金',0]],f:{}};
-try{Object.assign(st,JSON.parse(localStorage.busan))}catch(e){}
-const sv=()=>{try{localStorage.busan=JSON.stringify(st)}catch(e){}};
-const mp=q=>'https://map.naver.com/p/search/'+encodeURIComponent(q);
-const nv=()=>scrollTo({top:0,behavior:'smooth'});
-const BK='';const PIN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5s-7-6-7-11.5a7 7 0 0 1 14 0c0 5.5-7 11.5-7 11.5z" fill="#FF6F59"/><circle cx="12" cy="10" r="2.6" fill="#fff"/></svg>';const CN={s:'景點',f:'美食',b:'購物',n:'其他'};
-const T=['總覽','每日行程','行前清單','住宿速查'],I=['<path class="ac" d="M10 14h4v6.5h-4z"/><path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9v11h4.5v-6h4v6h4.5V9"/>',
-'<path class="ac" d="M3.5 7.5A2.5 2.5 0 0 1 6 5h12a2.5 2.5 0 0 1 2.5 2.5V10h-17z"/><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h2M14 14h2M8 17h2"/>',
-'<circle class="ac" cx="12" cy="13.5" r="4.6"/><path d="M9 3.5h6v3H9z"/><path d="M8.5 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-1.5"/><path d="m8.5 13.5 2.5 2.5 4.5-5"/>',
-'<path class="ac" d="M10.5 9.5H18a3 3 0 0 1 3 3V15h-10.5z"/><path d="M3 19V6M3 15h18v4M21 15v-2.5a3 3 0 0 0-3-3h-7.5V15"/><circle cx="6.8" cy="11.5" r="1.9"/>'].map(d=>`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`);
-$('#nav').innerHTML=T.map((t,i)=>`<button id="n${i}" onclick="go(${i})"><i>${I[i]}</i>${t}</button>`).join('');
-function go(i,q){[0,1,2,3].forEach(k=>{$('#s'+k).hidden=k!=i;$('#n'+k).className=k==i?'on':'';$('#n'+k).setAttribute('aria-current',k==i?'page':'false')});if(i==1)ctr();if(i==3)rHt();if(!q)nv()}
-const DT=D.map((_,i)=>new Date(Date.UTC(2026,11,26+i)).toISOString().slice(0,10));
-const nowD=()=>{const p=new URLSearchParams(location.search).get('now');return p?new Date(p):new Date()};
-function cd(){const n=nowD(),a=new Date('2026-12-26T14:50:00+08:00'),z=new Date('2027-01-03T20:40:00+08:00');let h;
-if(n<a){const m=Math.floor((a-n)/6e4);h=`距離出發還有 <b>${Math.floor(m/1440)} 天 ${Math.floor(m%1440/60)} 小時 ${m%60} 分</b>`}
-else if(n<=z){const o={timeZone:'Asia/Seoul'},d=n.toLocaleDateString('sv-SE',o),tm=n.toLocaleTimeString('sv-SE',o).slice(0,5),i=DT.indexOf(d);
-const nx=i<0?null:D[i][8].find((x,j)=>x[0]>tm&&!st.done[i+'-'+j]);
-h=`旅行第 <b>${i+1}</b> 天（韓國時間 ${tm}）<br>下一個行程：${nx?nx[0]+' '+nx[1]:'今天的行程都完成了'}`}
-else h='旅程結束，歡迎回家！';
-$('#cd').innerHTML=h}
-function art(){return `<svg class="art" viewBox="0 0 320 150" role="img" aria-label="廣安大橋插畫"><rect width="320" height="150" fill="#E4EFF6"/><circle cx="250" cy="38" r="20" fill="#FFB4A6"/><rect y="95" width="320" height="55" fill="#5E97C2"/><g stroke="#0E4C6E" stroke-width="4" fill="none"><path d="M10 88H310"/><path d="M70 88V46M250 88V46"/><path d="M70 46Q160 100 250 46" stroke-width="2"/></g><g class="wv" fill="none" stroke="#fff" stroke-width="3"><path d="M0 112q20-8 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0"/><path d="M0 132q20-8 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0"/></g><path class="gl" d="M40 40q10-10 20 0q10-10 20 0" stroke="#0E4C6E" stroke-width="3" fill="none"/></svg>`}
-function bp(f){return `<div class="card" style="border-left:6px solid var(--acc)"><b>${f[0]}</b><br>星宇航空 ${f[1]}<div class="row" style="font-size:24px;font-weight:700;margin:6px 0"><span>${f[2].slice(0,3)}</span><span style="text-align:center">→</span><span style="text-align:right">${f[3].slice(0,3)}</span></div>${f[2]} ${f[4]} <b>${f[6]}</b><br>${f[3]} ${f[5]} <b>${f[7]}</b><br>飛行 ${f[8]}（當地時間，韓國比台灣快 1 小時）</div>`}
-function rOv(){$('#s0').innerHTML=art()+`<div class="card"><b>2026/12/26（六）– 2027/1/3（日）</b><div id="cd" style="font-size:18px;margin-top:6px"></div></div>`+F.map(bp).join('')+BK;cd()}
-const TI=DT.indexOf(nowD().toLocaleDateString('sv-SE',{timeZone:'Asia/Seoul'}));let cur=TI<0?0:TI,rn=0;
-function ctr(sm){const z=$('.days'),o=z&&z.querySelector('.on');if(o&&z.clientWidth)z.scrollTo({left:o.offsetLeft-z.offsetLeft-(z.clientWidth-o.offsetWidth)/2,behavior:sm?'smooth':'auto'})}
-function sd(i){cur=i;rn=0;rDay();ctr(1)}
-function tg(k){st.done[k]=!st.done[k];sv();rDay(1)}
-function rDay(q){const d=D[cur],hs=d[7].map(i=>H[i]),sl=$('.days')?.scrollLeft||0;
-const cards=rn?d[9].split('、').map(x=>`<div class="card n it">${x}</div>`).join(''):d[8].map((x,j)=>{const k=cur+'-'+j,c=st.done[k];
-return `<div class="ev-row"><div class="tm">${x[0]}</div><div class="card ev ${x[2]} ${c?'done':''} ${q?'':'it'}" style="animation-delay:${j*60}ms"><label><input type="checkbox" ${c?'checked':''} onchange="tg('${k}')"><b class="nm">${x[1]}</b></label>${x[4].includes('必去')?'<span class="must">必去</span>':''}<div class="meta"><span class="tag">${CN[x[2]]}</span>${x[4].replace(/｜必去/,'')}</div>${x[3]?`<a class="pin" target="_blank" rel="noopener" aria-label="${x[1]} 地圖" href="${mp(x[3])}">${PIN}</a>`:''}</div></div>`+(x[5]?`<div class="tr">🚇 ${x[5]}</div>`:'')}).join('');
-$('#s1').innerHTML=`<div class="days">${D.map((x,i)=>`<button class="${i==cur?'on':''}" onclick="sd(${i})"${i==cur?' aria-current="date"':''}>${x[0]}<br>${x[1]}・D${i+1}${i==TI?' 今天':''}</button>`).join('')}</div>
-<div class="wx"><b>${d[2]} ${d[3]}° / ${d[4]}°</b>降雨 ${d[5]}%<p>👕 ${d[6]}</p>${hs.map(h=>`<p>🏨 ${h.n}｜${h.s}　<a href="${mp(h.q)}" target="_blank" rel="noopener">Naver Map</a></p>`).join('')}</div>
-<p><button class="btn ${rn?'':'o'}" onclick="rn=!rn;rDay()">${rn?'☂️ 雨天方案（點此回晴天）':'☀️ 晴天行程（點此看雨天）'}</button></p>${cards}`+BK;$('.days').scrollLeft=sl}
-function dl(k,i){if(!confirm(`刪除「${st[k][i][0]}」？`))return;st[k].splice(i,1);sv();rLs()}
-function al(k){const v=$('#a_'+k).value.trim();if(v){st[k].push([v,0]);sv();rLs();$('#a_'+k).focus()}}
-function rLs(){const L=(k,t)=>{const a=st[k];return `<h2>${t}</h2><div class="card">${a.map((x,i)=>`<div class="row"><label style="flex:1"><input type="checkbox" ${x[1]?'checked':''} onchange="st.${k}[${i}][1]=this.checked?1:0;sv();rLs()"><span style="${x[1]?'text-decoration:line-through;opacity:.55':''}">${x[0]}</span></label><button class="btn del" aria-label="刪除" onclick="dl('${k}',${i})">✕</button></div>`).join('')}<div class="row" style="margin-top:8px"><input type="text" id="a_${k}" placeholder="新增項目" enterkeyhint="done" onkeydown="if(event.key=='Enter')al('${k}')"><button class="btn" onclick="al('${k}')">新增</button></div></div>`};
-const all=st.todo.concat(st.pack),dn=all.filter(x=>x[1]).length,p=all.length?Math.round(dn/all.length*100):0;
-$('#s2').innerHTML=`<div class="card"><b>已完成 ${dn}／${all.length} 項（${p}%）</b><div class="bar"><i style="width:${p}%"></i></div></div>`+L('todo','行前待辦')+L('pack','行李準備')+BK}
-function fi(k,ph){return `<input type="text" placeholder="${ph}" value="${(st.f[k]||'').replace(/"/g,'&quot;')}" oninput="st.f['${k}']=this.value;sv()">`}
-function rHt(){
-$('#s3').innerHTML=H.map((h,i)=>`<div class="card n"><b>${h.n}</b><br>${h.d}<br>${h.a}<br>最近車站：${h.s}（${h.w}）<br>入住 ${h.ci}／退房 ${h.co}<br>${fi('bk'+i,'訂房編號')}<a class="btn o" target="_blank" rel="noopener" href="${mp(h.q)}">${PIN}Naver Map</a></div>`).join('')
-+'<h2>購物區與退稅</h2>'+SH.map(s=>`<div class="card b"><b>${s[0]}</b><br>${s[1]}</div>`).join('')+'<p>退稅提醒：結帳時出示護照，門檻與流程依店家及當時規定為準，機場退稅請預留時間。</p>'
-+`<h2>旅遊資訊速查</h2><div class="card">${fi('rs','餐廳訂位編號')}${fi('ins','保險資料')}<div class="tels"><a class="tel" href="tel:112">🚓 警察 <b>112</b></a><a class="tel" href="tel:119">🚒 消防／救護 <b>119</b></a><a class="tel" href="tel:1330">📞 旅遊諮詢（中文）<b>1330</b></a></div></div>`+BK}
-rOv();rDay(1);rLs();rHt();go(0,1);setInterval(cd,30000);
-/* 離線功能 */
-const ol=()=>{$('#off').hidden=navigator.onLine};addEventListener('online',ol);addEventListener('offline',ol);ol();
-if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
-try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
-</script></body></html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#FAF7F2">
+  <title>釜山九天八夜自由行</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="釜山旅行">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    /* VI：A 釜山港灣 */
+    :root {
+      --pri: #0E4C6E;
+      --acc: #FF6F59;
+      --accd: #C9432E;
+      --bg: #FAF7F2;
+      --surf: #fff;
+      --tint: #E4EFF6;
+      --ink: #1B2733;
+      --mut: #5D6977;
+      --line: #E8E1D5;
+      --line2: #B9C7D3;
+      --c-s: #2B7BB9;
+      --c-f: #FF6F59;
+      --c-b: #C2557A;
+      --c-n: #8A96A3
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0 auto;
+      max-width: 640px;
+      padding: 12px 12px calc(88px + env(safe-area-inset-bottom));
+      background: var(--bg);
+      color: var(--ink);
+      font: 400 16px/1.7 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+      accent-color: var(--pri)
+    }
+
+    h1 {
+      font-size: 24px;
+      margin: 8px 0 12px;
+      line-height: 1.3
+    }
+
+    h2 {
+      font-size: 19px;
+      margin: 20px 0 6px
+    }
+
+    a {
+      color: var(--pri)
+    }
+
+    .ex {
+      font-size: 12px;
+      color: var(--mut);
+      background: transparent;
+      border: 1px solid var(--line);
+      padding: 0 7px;
+      border-radius: 10px;
+      font-weight: 400;
+      vertical-align: middle;
+      white-space: nowrap
+    }
+
+    .nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 20;
+      max-width: 640px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      background: var(--surf);
+      border-top: 1px solid var(--line);
+      padding: 4px 0 env(safe-area-inset-bottom);
+      box-shadow: 0 -2px 12px rgba(14, 76, 110, .06)
+    }
+
+    .nav button {
+      min-height: 62px;
+      border: 0;
+      background: none;
+      color: var(--mut);
+      font: 500 12px/1.3 inherit;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      -webkit-tap-highlight-color: transparent
+    }
+
+    .nav button.on {
+      color: var(--pri);
+      font-weight: 700
+    }
+
+    .nav i {
+      display: grid;
+      place-items: center;
+      width: 56px;
+      height: 30px
+    }
+
+    .nav svg {
+      width: 24px;
+      height: 24px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round
+    }
+
+    .nav .ac {
+      fill: #CDD4DA;
+      stroke: none;
+      transition: fill .2s
+    }
+
+    .nav .on .ac {
+      fill: var(--acc)
+    }
+
+    .nav .on svg {
+      stroke-width: 2
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin: 10px 0;
+      background: var(--surf);
+      position: relative
+    }
+
+    .s {
+      --c: var(--c-s)
+    }
+
+    .f {
+      --c: var(--c-f)
+    }
+
+    .b {
+      --c: var(--c-b)
+    }
+
+    .n {
+      --c: var(--c-n)
+    }
+
+    .card.s,
+    .card.f,
+    .card.b,
+    .card.n {
+      border-left: 4px solid var(--c)
+    }
+
+    .tag {
+      font-size: 12px;
+      padding: 1px 8px;
+      border-radius: 10px;
+      background: color-mix(in srgb, var(--c) 16%, #fff);
+      color: var(--ink);
+      font-weight: 500;
+      margin-right: 6px;
+      white-space: nowrap
+    }
+
+    .btn {
+      min-height: 46px;
+      border-radius: 12px;
+      border: 0;
+      background: var(--pri);
+      color: #fff;
+      padding: 0 16px;
+      font: inherit;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center
+    }
+
+    .btn.del {
+      background: none;
+      color: var(--mut);
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0;
+      justify-content: center;
+      font-size: 16px
+    }
+
+    .btn.o {
+      background: var(--surf);
+      color: var(--pri);
+      border: 1.5px solid var(--line2)
+    }
+
+    .days {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 6px 0 10px;
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: var(--bg)
+    }
+
+    .days button {
+      flex: 0 0 64px;
+      min-height: 58px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--surf);
+      color: var(--mut);
+      font: inherit;
+      font-size: 14px;
+      line-height: 1.35;
+      cursor: pointer
+    }
+
+    .days .on {
+      background: var(--pri);
+      border-color: var(--pri);
+      color: #fff;
+      font-weight: 700
+    }
+
+    .wx {
+      background: var(--tint);
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin: 4px 0 10px;
+      font-size: 14px;
+      color: var(--mut)
+    }
+
+    .wx b {
+      font-size: 22px;
+      color: var(--ink);
+      margin-right: 8px
+    }
+
+    .wx p {
+      margin: 4px 0 0
+    }
+
+    .ev-row {
+      display: grid;
+      grid-template-columns: 50px 1fr;
+      gap: 8px
+    }
+
+    .tm {
+      font-weight: 700;
+      color: var(--pri);
+      padding-top: 13px;
+      font-size: 15px
+    }
+
+    .ev-row .card {
+      margin: 4px 0;
+      padding-right: 52px
+    }
+
+    .ev .meta {
+      font-size: 14px;
+      color: var(--mut);
+      margin-top: 2px
+    }
+
+    .pin {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--tint);
+      display: grid;
+      place-items: center;
+      text-decoration: none;
+      font-size: 16px
+    }
+
+    .tr {
+      margin: 0 0 0 66px;
+      padding: 4px 0 4px 12px;
+      border-left: 2px dashed var(--line2);
+      font-size: 13px;
+      color: var(--mut)
+    }
+
+    .it {
+      animation: pop .45s cubic-bezier(.34, 1.4, .64, 1) both
+    }
+
+    .must {
+      background: var(--accd);
+      color: #fff;
+      border-radius: 10px;
+      padding: 0 8px;
+      font-size: 12px;
+      margin-left: 6px;
+      font-weight: 500;
+      white-space: nowrap
+    }
+
+    .pass-badge {
+      background: #BFE9F7;
+      color: var(--pri);
+      border: 1px solid #B9C7D3;
+      border-radius: 10px;
+      padding: 0 8px;
+      font-size: 12px;
+      margin-left: 6px;
+      font-weight: 700;
+      white-space: nowrap
+    }
+
+    .pass-purple {
+      background: #5B167F;
+      color: #fff;
+      border: 1px solid #5B167F
+    }
+
+    .pass-blue {
+      background: #1565C0;
+      color: #fff;
+      border: 1px solid #1565C0
+    }
+
+    .done .nm {
+      text-decoration: line-through;
+      opacity: .55
+    }
+
+    input[type=checkbox] {
+      width: 22px;
+      height: 22px;
+      vertical-align: middle;
+      margin: 0 8px 0 0
+    }
+
+    input[type=text],
+    input[type=number] {
+      font: inherit;
+      min-height: 44px;
+      padding: 0 10px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      width: 100%;
+      margin: 4px 0;
+      background: var(--surf)
+    }
+
+    input:focus-visible,
+    button:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--acc);
+      outline-offset: 2px
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      align-items: center
+    }
+
+    .row>* {
+      flex: 1
+    }
+
+    .row>.btn {
+      flex: 0 0 auto
+    }
+
+    .off {
+      font-size: 13px;
+      font-weight: 500;
+      color: #fff;
+      background: var(--mut);
+      border-radius: 12px;
+      padding: 1px 10px;
+      vertical-align: middle;
+      white-space: nowrap
+    }
+
+    .tels {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px
+    }
+
+    .tel {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 22px;
+      background: var(--tint);
+      color: var(--pri);
+      text-decoration: none;
+      font-weight: 500
+    }
+
+    .tel b {
+      font-size: 17px
+    }
+
+    .pin svg,
+    .btn svg {
+      width: 20px;
+      height: 20px;
+      display: block
+    }
+
+    .btn svg {
+      margin-right: 4px
+    }
+
+    /* 按下／滑過回饋 */
+    button,
+    a {
+      -webkit-tap-highlight-color: transparent
+    }
+
+    .btn,
+    .days button,
+    .pin,
+    .tel,
+    .nav i {
+      transition: background-color .15s, border-color .15s, color .15s, transform .1s
+    }
+
+    .btn:active {
+      transform: scale(.96);
+      background: #0A3A55
+    }
+
+    .btn.o:active {
+      background: var(--tint);
+      border-color: var(--pri)
+    }
+
+    .btn.del:active {
+      background: #FBE3DF;
+      color: var(--accd)
+    }
+
+    .days button:active {
+      transform: scale(.94);
+      background: var(--tint)
+    }
+
+    .days .on:active {
+      background: #0A3A55
+    }
+
+    .pin:active,
+    .tel:active {
+      transform: scale(.92);
+      background: #C9DDEB
+    }
+
+    .nav button:active i {
+      transform: scale(.86)
+    }
+
+    @media(hover:hover) {
+      .btn:hover {
+        background: #0A3A55
+      }
+
+      .btn.o:hover {
+        background: var(--tint);
+        border-color: var(--pri)
+      }
+
+      .btn.del:hover {
+        background: #FBE3DF;
+        color: var(--accd)
+      }
+
+      .days button:not(.on):hover {
+        border-color: var(--line2);
+        color: var(--pri)
+      }
+
+      .nav button:not(.on):hover {
+        color: var(--pri)
+      }
+
+      .pin:hover,
+      .tel:hover {
+        background: #D3E4EF
+      }
+    }
+
+    .bar {
+      height: 12px;
+      background: var(--tint);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-top: 6px
+    }
+
+    .bar i {
+      display: block;
+      height: 100%;
+      background: var(--acc)
+    }
+
+    .art {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 16px
+    }
+
+    .pass-photo {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      object-fit: cover
+    }
+
+    .pass-step {
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 10px;
+      align-items: start
+    }
+
+    .pass-step .num {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--pri);
+      color: #fff;
+      font-weight: 700;
+      font-size: 20px
+    }
+
+    .pass-step b {
+      display: block;
+      font-size: 17px;
+      margin-bottom: 2px
+    }
+
+    .pass-note {
+      background: #FFF3F0;
+      border: 1.5px solid #FFD2C8;
+      border-left: 6px solid var(--acc)
+    }
+
+    .metro-photo {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 12px;
+      border: 1px solid var(--line)
+    }
+
+    .wv {
+      animation: wave 6s ease-in-out infinite alternate
+    }
+
+    .gl {
+      animation: fly 9s ease-in-out infinite alternate
+    }
+
+    @keyframes pop {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(.97)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    @keyframes wave {
+      to {
+        transform: translateX(-24px)
+      }
+    }
+
+    @keyframes fly {
+      to {
+        transform: translate(30px, -8px)
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <h1>釜山九天八夜自由行 <span class="off" id="off" hidden>離線中</span></h1>
+  <div class="nav" id="nav"></div>
+  <section id="s0"></section>
+  <section id="s1" hidden></section>
+  <section id="s2" hidden></section>
+  <section id="s3" hidden></section>
+  <section id="s4" hidden></section>
+  <section id="s5" hidden></section>
+  <script>
+    /* ===== 資料區：之後只要改這裡 ===== */
+    // 航班：[標題,班機,出發地,目的地,出發航廈,抵達航廈,起飛(當地),抵達(當地),飛行時數]（航廈、時數為範例）
+    const F = [['去程 12/26（六）', 'JX902', 'TPE 桃園', 'PUS 金海', 'T1', '國際線航廈', '14:50', '17:55', '約 2 小時 5 分'],
+    ['回程 1/3（日）', 'JX903', 'PUS 金海', 'TPE 桃園', '國際線航廈', 'T1', '18:55', '20:40', '約 2 小時 45 分']];
+    // 住宿（地址、車站、步行、編號皆為範例，請替換）
+    const H = [{ n: '西面 gemstay 飯店', a: '釜山 釜山鎮區 西面', s: '西面站', w: '步行約 5 分', ci: '15:00', co: '11:00', q: '서면 젬스테이', d: '12/26–12/31' },
+    { n: '廣安里 海洋2天堂飯店', a: '釜山 水營區 廣安里', s: '廣安站', w: '步行約 10 分', ci: '16:00', co: '12:00', q: '광안리 오션투헤븐', d: '12/31–1/3' }];
+    // 每日：[日期,星期,天氣圖示,高溫,低溫,降雨%,穿搭,住宿編號,[行程],雨天方案]
+    // 行程：[時間,名稱,類型(s景點 f美食 b購物 n其他),地圖搜尋字,說明,到下一站的交通]（交通、預算、營業時間皆為範例）
+    const D = [
+      ['12/26', '六', '☁️', 9, 2, 20, '厚外套、圍巾', [0], [
+        ['14:50', '星宇 JX902 桃園→金海', 'n', '김해국제공항', '17:55 抵達（當地時間）', ''],
+        ['18:30', '買釜山 Pass、交通卡儲值', 'n', '김해국제공항', '金海機場 Gate 4 旁的自助取票機購買 BIG 5｜每本護照都要掃描', '輕軌→沙上站轉 2 號線→西面｜約 55 分'],
+        ['20:00', '味讚王烤肉 或 83獬豸', 'f', '서면 83해치', '烤肉｜招牌豬五花｜₩25,000／人｜CatchTable 先取號', '']], '西面地下商街、樂天百貨'],
+      ['12/27', '日', '⛅', 8, 1, 30, '外套；Arte 穿淺色衣服', [0], [
+        ['08:30', '釜田市場早餐', 'f', '부전시장', 'Gyeonghwa 黑糖糖餅｜Dariwon 鯛魚燒｜Myeongnan 紫菜飯捲｜市場小吃約 ₩8,000', '步行 12 分｜約 900 公尺'],
+        ['09:30', '田浦咖啡街', 's', '전포카페거리', '停留約 1 小時', '公車＋地鐵｜約 70 分'],
+        ['11:00', 'Arte Museum', 's', '아르떼뮤지엄 부산', '停留約 1.5 小時｜必去｜藍區｜可使用釜山 Pass', '計程車｜約 30 分'],
+        ['13:00', '明星一隻雞', 'f', '명성일마리닭', '雞鍋｜₩20,000／人｜避開尖峰', '地鐵＋步行｜約 40 分'],
+        ['15:00', '影島・白淺灘文化村', 's', '흰여울문화마을', '停留約 2 小時', '計程車｜約 15 分'],
+        ['17:30', 'Age 海景咖啡', 'f', '영도 카페 Age', '咖啡｜₩7,000｜營業至 21:00，太晚就捨棄', '計程車｜約 15 分'],
+        ['19:00', '松島跨海纜車（視天氣）', 's', '송도해상케이블카', '停留約 1 小時', '']], '釜山博物館、Lotte 百貨'],
+      ['12/28', '一', '⛅', 9, 2, 10, '一般外套', [0], [
+        ['08:30', '札嘎其市場海鮮早餐', 'f', '자갈치시장', '海鮮、烤魚｜₩15,000', '公車＋地鐵｜約 40 分'],
+        ['10:30', '甘川洞文化村・Flipbook Studio', 's', '감천문화마을', '停留約 2.5 小時｜必去｜藍區｜可使用釜山 Pass', '公車＋地鐵｜約 35 分'],
+        ['13:00', '密陽血腸豬肉湯飯', 'f', '밀양돼지국밥', '豬肉湯飯｜₩10,000', '步行 10 分'],
+        ['14:30', '南浦洞', 'b', '남포동', '美妝、服飾｜營業約 10:00–22:00｜退稅門檻依店家規定', '步行 10 分｜約 800 公尺'],
+        ['18:30', '富平罐頭市場', 'f', '부평깡통시장', '夜市小吃｜₩10,000', '']], '樂天百貨、國際市場'],
+      ['12/29', '二', '☁️', 9, 3, 30, '防風外套', [0], [
+        ['09:00', '大海鮑魚粥', 'f', '미포 대해전복죽', '鮑魚粥｜₩18,000｜先取號', '步行 5 分'],
+        ['10:15', '自然島鹽可頌', 'f', '자연도소금빵', '鹽可頌｜₩4,000', '步行 5 分'],
+        ['11:00', '膠囊列車（11:00–11:30 搭）→青沙浦', 's', '청사포', '約 30 分', '步行 15 分｜約 1 公里'],
+        ['12:30', '青沙埔天空步道', 's', '청사포 다릿돌전망대', '停留約 40 分', 'Uber／計程車｜約 25 分'],
+        ['14:00', '海東龍宮寺', 's', '해동용궁사', '停留約 1.5 小時｜必去', 'Uber／計程車｜約 20 分'],
+        ['16:00', 'Skyline Luge 滑車（最晚 18:00）', 's', '스카이라인루지 부산', '停留約 1.5 小時｜趁天黑前｜紫區｜可使用釜山 Pass', '計程車至松亭站｜約 15 分'],
+        ['18:00', '海岸列車（松亭，末班 18:30）', 's', '송정역', '天氣不佳或太晚就直接搭地鐵', '地鐵｜約 50 分'],
+        ['19:30', '西面烤肉／豬肉湯飯，或味高烤肉', 'f', '미고 연산', '味高：蓮山站 1 號線 123／3 號線 305', '']], '海雲台新世界百貨、水族館'],
+      ['12/30', '三', '⛅', 8, 0, 10, '多層保暖', [0], [
+        ['08:30', '高速巴士前往慶州', 'n', '경주고속버스터미널', '車程約 1 小時 10 分', '步行／計程車｜約 10 分'],
+        ['10:00', '校村韓屋村借韓服・月精橋拍照', 's', '경주 교촌한옥마을', '校村韓屋村租借韓服後，步行至月精橋拍照｜停留約 1.5 小時', '步行 15 分｜約 1 公里'],
+        ['12:30', '新羅製麵', 'f', '신라제면', '刀削麵｜₩10,000', '步行 10 分'],
+        ['14:00', '大陵苑・皇理團路・瞻星台', 's', '대릉원', '停留約 3 小時｜必去', '步行 20 分｜約 1.5 公里'],
+        ['17:30', '月精橋、東宮夜景', 's', '동궁과 월지', '停留約 1.5 小時｜必去', '高速巴士回釜山｜請確認末班車'],
+        ['19:30', '獵奇辣炒年糕（西面）', 'f', '엽기떡볶이 서면', '回西面後吃辣炒年糕｜₩15,000', '']], '慶州國立博物館、咖啡廳'],
+      ['12/31', '四', '☁️', 8, 1, 20, '保暖；Spa 帶泳衣毛巾', [0, 1], [
+        ['08:30', 'EGG DROP（西面樂天後門店）', 'f', '에그드랍 서면', '吐司三明治｜₩6,000', '步行 10 分'],
+        ['10:30', '退房、寄放行李（11:00 前）', 'n', '서면 젬스테이', '', '步行／地鐵｜約 10 分'],
+        ['11:00', 'RUNNING MAN 體驗館', 's', '런닝맨 체험관 부산', '停留約 1.5 小時｜藍區｜可使用釜山 Pass', '取行李寄放新飯店｜約 45 分'],
+        ['13:30', '海雲台新世界百貨・Spa Land', 'b', '센텀시티 신세계 스파랜드', '停留約 3 小時｜退稅依店家規定｜紫區｜可使用釜山 Pass（備選）', '計程車｜約 20 分'],
+        ['16:00', '廣安里海洋2天堂飯店入住', 'n', '광안리 오션투헤븐', '16:00 入住', '步行 10 分'],
+        ['18:00', '水邊最高豬肉湯飯', 'f', '수변최고돼지국밥', '豬肉湯飯｜₩10,000', '步行 10 分'],
+        ['20:00', 'NongChukSan Mart 買葡萄', 'b', '농축산마트 광안쌍용점', '跨年葡萄 🍇｜請確認營業時間', '步行回飯店'],
+        ['23:30', '房內跨年看煙火、無人機', 'n', '광안리해수욕장', '以官方公告為準', '']], '新世界百貨、Spa Land'],
+      ['1/1', '五', '⛅', 7, 0, 10, '保暖', [1], [
+        ['10:00', '醫美 JRYN（尚未預約）', 'n', 'JRYN', '待預約｜元旦可能休診', '計程車＋地鐵｜約 30 分'],
+        ['13:00', '南浦洞・BIFF 廣場', 'b', 'BIFF광장', '小吃、美妝｜元旦店家可能休息', '步行 10 分'],
+        ['15:00', '樂天超市・國際市場看棉被', 'b', '국제시장', '棉被、零食｜營業時間請確認', '地鐵＋步行｜約 40 分'],
+        ['18:00', '廣安里散步', 's', '광안리해수욕장', '夜景、廣安大橋', '']], '樂天百貨、咖啡廳'],
+      ['1/2', '六', '⛅', 8, 1, 20, '保暖', [1], [
+        ['09:00', '海雲台傳統市場（糖餅）', 'f', '해운대시장', '糖餅｜₩3,000', '步行 15 分'],
+        ['10:30', '海雲台米飛兔・ept 鞋店', 'b', '해운대 미피', '營業約 10:30–20:00', '公車／計程車｜約 15 分'],
+        ['12:30', '31cm 海鮮刀削麵', 'f', '해운대 31cm 칼국수', '刀削麵｜₩12,000', '計程車｜約 20 分'],
+        ['14:00', 'Busan X the Sky・海月展望台', 's', '부산 엑스더스카이', '停留約 2 小時｜必去｜紫區｜可使用釜山 Pass', '計程車｜約 20 分'],
+        ['16:30', '伴手禮：Busan BADA Sand-Land、Keveren House', 'b', '부산 해운대구 우동1로20번길 21', '禮品、餅乾', '計程車回廣安里｜約 25 分'],
+        ['19:00', '無人機表演', 's', '광안리해수욕장', '以官方公告為準', '']], '新世界百貨、海雲台室內市場'],
+      ['1/3', '日', '☁️', 7, 1, 10, '保暖', [1], [
+        ['10:00', '廣安里早午餐 working holiday', 'f', '워킹홀리데이 광안리', '早午餐｜₩15,000', '步行 10 分'],
+        ['12:00', '退房，廣安里散步', 'n', '광안리', '12:00 前退房', '計程車／機場巴士｜約 50 分'],
+        ['15:30', '提早到機場辦退稅', 'b', '김해국제공항', '請預留約 1 小時', '']
+        , ['18:55', '星宇 JX903 金海→桃園', 'n', '김해국제공항', '20:40 抵達（當地時間）', '']], '咖啡廳、書店']];
+    const SH = [['西面', '樂天百貨、地下商街｜零食、美妝'], ['南浦洞', 'BIFF、國際市場｜美妝、棉被、小吃'], ['海雲台', '新世界百貨、市場｜糖餅、禮品'], ['廣安里', '海邊商圈｜文創小物、咖啡']];
+    /* ===== 程式 ===== */
+    const $ = s => document.querySelector(s);
+    let st = { done: {}, exp: {}, rate: 0.023, todo: [['確認護照效期', 0], ['買釜山 Pass、eSIM', 0], ['下載 Naver Map', 0], ['CatchTable 取號', 0]], pack: [['護照', 0], ['手機充電器', 0], ['暖暖包', 0], ['保暖外套', 0], ['韓元現金', 0]], f: {} };
+    try { Object.assign(st, JSON.parse(localStorage.busan)) } catch (e) { }
+    const sv = () => { try { localStorage.busan = JSON.stringify(st) } catch (e) { } };
+    const mp = q => 'https://map.naver.com/p/search/' + encodeURIComponent(q);
+    const nv = () => scrollTo({ top: 0, behavior: 'smooth' });
+    const BK = ''; const PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5s-7-6-7-11.5a7 7 0 0 1 14 0c0 5.5-7 11.5-7 11.5z" fill="#FF6F59"/><circle cx="12" cy="10" r="2.6" fill="#fff"/></svg>'; const CN = { s: '景點', f: '美食', b: '購物', n: '其他' };
+    const T = ['總覽', '每日行程', '韓文速查', '住宿速查', '釜山Pass', '地鐵圖'], I = ['<path class="ac" d="M10 14h4v6.5h-4z"/><path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9v11h4.5v-6h4v6h4.5V9"/>',
+      '<path class="ac" d="M3.5 7.5A2.5 2.5 0 0 1 6 5h12a2.5 2.5 0 0 1 2.5 2.5V10h-17z"/><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h2M14 14h2M8 17h2"/>',
+      '<circle class="ac" cx="12" cy="13.5" r="4.6"/><path d="M9 3.5h6v3H9z"/><path d="M8.5 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-1.5"/><path d="m8.5 13.5 2.5 2.5 4.5-5"/>',
+      '<path class="ac" d="M10.5 9.5H18a3 3 0 0 1 3 3V15h-10.5z"/><path d="M3 19V6M3 15h18v4M21 15v-2.5a3 3 0 0 0-3-3h-7.5V15"/><circle cx="6.8" cy="11.5" r="1.9"/>',
+      '<rect class="ac" x="3" y="5" width="18" height="14" rx="3"/><path d="M8 5v14M16 5v14"/><path d="M5.5 12h5M13.5 12h5"/>',
+      '<rect class="ac" x="3" y="5" width="18" height="14" rx="3"/><path d="M6 16l4-8 4 8 4-8"/><circle cx="6" cy="16" r="1"/><circle cx="10" cy="8" r="1"/><circle cx="14" cy="16" r="1"/><circle cx="18" cy="8" r="1"/>'].map(d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`);
+    $('#nav').innerHTML = T.map((t, i) => `<button id="n${i}" onclick="go(${i})"><i>${I[i]}</i>${t}</button>`).join('');
+    function go(i, q) { [0, 1, 2, 3, 4, 5].forEach(k => { $('#s' + k).hidden = k != i; $('#n' + k).className = k == i ? 'on' : ''; $('#n' + k).setAttribute('aria-current', k == i ? 'page' : 'false') }); if (i == 1) ctr(); if (i == 3) rHt(); if (i == 4) rPass(); if (i == 5) rMetro(); if (!q) nv() }
+    const DT = D.map((_, i) => new Date(Date.UTC(2026, 11, 26 + i)).toISOString().slice(0, 10));
+    const nowD = () => { const p = new URLSearchParams(location.search).get('now'); return p ? new Date(p) : new Date() };
+    function cd() {
+      const n = nowD(), a = new Date('2026-12-26T14:50:00+08:00'), z = new Date('2027-01-03T20:40:00+08:00'); let h;
+      if (n < a) { const m = Math.floor((a - n) / 6e4); h = `距離出發還有 <b>${Math.floor(m / 1440)} 天 ${Math.floor(m % 1440 / 60)} 小時 ${m % 60} 分</b>` }
+      else if (n <= z) {
+        const o = { timeZone: 'Asia/Seoul' }, d = n.toLocaleDateString('sv-SE', o), tm = n.toLocaleTimeString('sv-SE', o).slice(0, 5), i = DT.indexOf(d);
+        const nx = i < 0 ? null : D[i][8].find((x, j) => x[0] > tm && !st.done[i + '-' + j]);
+        h = `旅行第 <b>${i + 1}</b> 天（韓國時間 ${tm}）<br>下一個行程：${nx ? nx[0] + ' ' + nx[1] : '今天的行程都完成了'}`
+      }
+      else h = '旅程結束，歡迎回家！';
+      $('#cd').innerHTML = h
+    }
+    function art() { return `<svg class="art" viewBox="0 0 320 150" role="img" aria-label="廣安大橋插畫"><rect width="320" height="150" fill="#E4EFF6"/><circle cx="250" cy="38" r="20" fill="#FFB4A6"/><rect y="95" width="320" height="55" fill="#5E97C2"/><g stroke="#0E4C6E" stroke-width="4" fill="none"><path d="M10 88H310"/><path d="M70 88V46M250 88V46"/><path d="M70 46Q160 100 250 46" stroke-width="2"/></g><g class="wv" fill="none" stroke="#fff" stroke-width="3"><path d="M0 112q20-8 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0"/><path d="M0 132q20-8 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0"/></g><path class="gl" d="M40 40q10-10 20 0q10-10 20 0" stroke="#0E4C6E" stroke-width="3" fill="none"/></svg>` }
+    function bp(f) { return `<div class="card" style="border-left:6px solid var(--acc)"><b>${f[0]}</b><br>星宇航空 ${f[1]}<div class="row" style="font-size:24px;font-weight:700;margin:6px 0"><span>${f[2].slice(0, 3)}</span><span style="text-align:center">→</span><span style="text-align:right">${f[3].slice(0, 3)}</span></div>${f[2]} ${f[4]} <b>${f[6]}</b><br>${f[3]} ${f[5]} <b>${f[7]}</b><br>飛行 ${f[8]}（當地時間，韓國比台灣快 1 小時）</div>` }
+    function rOv() { $('#s0').innerHTML = art() + `<div class="card"><b>2026/12/26（六）– 2027/1/3（日）</b><div id="cd" style="font-size:18px;margin-top:6px"></div></div>` + F.map(bp).join('') + BK; cd() }
+    const TI = DT.indexOf(nowD().toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' })); let cur = TI < 0 ? 0 : TI, rn = 0;
+    function ctr(sm) { const z = $('.days'), o = z && z.querySelector('.on'); if (o && z.clientWidth) z.scrollTo({ left: o.offsetLeft - z.offsetLeft - (z.clientWidth - o.offsetWidth) / 2, behavior: sm ? 'smooth' : 'auto' }) }
+    function sd(i) { cur = i; rn = 0; rDay(); ctr(1) }
+    function tg(k) { st.done[k] = !st.done[k]; sv(); rDay(1) }
+    function rDay(q) {
+      const d = D[cur], hs = d[7].map(i => H[i]), sl = $('.days')?.scrollLeft || 0;
+      const cards = rn ? d[9].split('、').map(x => `<div class="card n it">${x}</div>`).join('') : d[8].map((x, j) => {
+        const k = cur + '-' + j, c = st.done[k];
+        return `<div class="ev-row"><div class="tm">${x[0]}</div><div class="card ev ${x[2]} ${c ? 'done' : ''} ${q ? '' : 'it'}" style="animation-delay:${j * 60}ms"><b class="nm">${x[1]}</b>${x[4].includes('必去') ? '<span class="must">必去</span>' : ''}${x[4].includes('紫區') ? '<span class="pass-badge pass-purple" aria-label="紫區釜山 Pass">紫區｜釜山 Pass</span>' : x[4].includes('藍區') ? '<span class="pass-badge pass-blue" aria-label="藍區釜山 Pass">藍區｜釜山 Pass</span>' : ''}<div class="meta"><span class="tag">${CN[x[2]]}</span>${x[4].replace(/｜必去|｜可使用釜山 Pass|｜紫區|｜藍區/g, '')}${x[1].includes('買釜山 Pass') ? '<div style="margin-top:8px"><button type="button" class="btn o" onclick="go(4)">查看購買 Pass 說明</button></div>' : ''}</div>${x[3] ? `<a class="pin" target="_blank" rel="noopener" aria-label="${x[1]} 地圖" href="${mp(x[3])}">${PIN}</a>` : ''}</div></div>` + (x[5] ? `<div class="tr">🚇 ${x[5]}</div>` : '')
+      }).join('');
+      $('#s1').innerHTML = `<div class="days">${D.map((x, i) => `<button class="${i == cur ? 'on' : ''}" onclick="sd(${i})"${i == cur ? ' aria-current="date"' : ''}>${x[0]}<br>${x[1]}・D${i + 1}${i == TI ? ' 今天' : ''}</button>`).join('')}</div>
+<div class="wx"><b>${d[2]} ${d[3]}° / ${d[4]}°</b>降雨 ${d[5]}%<p>👕 ${d[6]}</p>${hs.map(h => `<p>🏨 ${h.n}｜${h.s}　<a href="${mp(h.q)}" target="_blank" rel="noopener">Naver Map</a></p>`).join('')}</div>
+<p><button class="btn ${rn ? '' : 'o'}" onclick="rn=!rn;rDay()">${rn ? '☂️ 雨天方案（點此回晴天）' : '☀️ 晴天行程（點此看雨天）'}</button></p>${cards}` + BK; $('.days').scrollLeft = sl
+    }
+    function dl(k, i) { if (!confirm(`刪除「${st[k][i][0]}」？`)) return; st[k].splice(i, 1); sv(); rLs() }
+    function al(k) { const v = $('#a_' + k).value.trim(); if (v) { st[k].push([v, 0]); sv(); rLs(); $('#a_' + k).focus() } }
+    function rLs() {
+      const phrases = [
+        ['안녕하세요', '你好'],
+        ['감사합니다', '謝謝'],
+        ['얼마예요?', '多少錢？'],
+        ['이거 주세요', '請給我這個'],
+        ['어디예요?', '在哪裡？'],
+        ['지하철역이 어디예요?', '捷運站在哪裡？'],
+        ['몇 시까지예요?', '營業到幾點？'],
+        ['카드 되나요?', '可以刷卡嗎？'],
+        ['맛있어요', '很好吃'],
+        ['화장실이 어디예요?', '洗手間在哪裡？'],
+        ['도와주세요', '請幫幫我'],
+        ['잘 먹겠습니다', '我開動了'],
+        ['메뉴 추천해 주세요', '請推薦菜色'],
+        ['이 메뉴는 뭐예요?', '這道料理是什麼？'],
+        ['맵지 않게 해 주세요', '請不要做得辣'],
+        ['덜 맵게 해 주세요', '請做得不要太辣'],
+        ['인분은 몇 인분이에요?', '這份是幾人份？'],
+        ['둘이서 먹을 거예요', '兩個人一起吃'],
+        ['물 좀 주세요', '請給我水'],
+        ['추가로 주문할게요', '我要再點一些'],
+        ['계산해 주세요', '請結帳'],
+        ['여기서 먹어요', '在這裡用餐'],
+        ['포장해 주세요', '請幫我打包'],
+        ['커피 한 잔 주세요', '請給我一杯咖啡'],
+        ['아메리카노 한 잔 주세요', '請給我一杯美式咖啡'],
+        ['아이스로 주세요', '請做成冰的'],
+        ['따뜻하게 주세요', '請做成熱的'],
+        ['우유는 빼 주세요', '請不要加牛奶'],
+        ['설탕은 빼 주세요', '請不要加糖'],
+        ['테이블 있어요?', '有空位嗎？'],
+        ['두 자리 있어요?', '有兩個位子嗎？'],
+        ['예약했어요', '我有預約']
+      ];
+      const foods = [
+        ['돼지국밥', '豬肉湯飯'],
+        ['밀면', '冷麵'],
+        ['비빔밥', '拌飯'],
+        ['김밥', '紫菜飯捲'],
+        ['떡볶이', '辣炒年糕'],
+        ['순대', '豬血腸'],
+        ['해물파전', '海鮮煎餅'],
+        ['냉면', '冷麵'],
+        ['호떡', '糖餅'],
+        ['붕어빵', '鯛魚燒'],
+        ['소금빵', '鹽可頌'],
+        ['전복죽', '鮑魚粥'],
+        ['삼겹살', '五花肉'],
+        ['회', '生魚片']
+      ];
+      const list = (items) => items.map(x => `<div class="row" style="border-bottom:1px solid var(--line);padding:8px 0"><div><b>${x[0]}</b></div><div style="text-align:right;color:var(--mut)">${x[1]}</div></div>`).join('');
+      $('#s2').innerHTML = `<h2>實用韓文用語</h2><div class="card">${list(phrases)}</div><h2>常見食物名稱</h2><div class="card">${list(foods)}</div>` + BK
+    }
+    function fi(k, ph) { return `<input type="text" placeholder="${ph}" value="${(st.f[k] || '').replace(/"/g, '&quot;')}" oninput="st.f['${k}']=this.value;sv()">` }
+    function rPass() {
+      $('#s4').innerHTML = `
+<h2>12/26 D1｜機場購買釜山 Pass</h2>
+<div class="card pass-step">
+  <div class="num">1</div>
+  <div><b>金海機場 Gate 4 旁購買 BIG 5</b>出境後，找到 Gate 4 附近的自助取票機購買 Busan Pass BIG 5。</div>
+</div>
+<div class="card pass-step">
+  <div class="num">2</div>
+  <div><b>每一本護照都要掃描</b>同行者的護照逐一本掃描，不要只掃一人的護照。</div>
+</div>
+<div class="card pass-step pass-note">
+  <div class="num">3</div>
+  <div><b>領完卡，記得開卡</b>取回實體卡後立即完成開卡／啓用程序，再離開機場。</div>
+</div>
+<h2>可使用釜山 Pass 的行程</h2>
+<div class="card pass-step">
+  <div class="num" style="background:#5B167F">紫</div>
+  <div><b>紫區景點</b>Busan X the Sky、Skyline Luge、Spa Land Centum City（備選）</div>
+</div>
+<div class="card pass-step">
+  <div class="num" style="background:#1565C0">藍</div>
+  <div><b>藍區景點</b>Flipbook Studio、Running Man 體驗館、Arte Museum 釜山</div>
+</div>
+<div class="card n">
+  <img class="pass-photo" src="busanpassbuy.png" alt="金海機場 Gate 4 附近的釜山 Pass 自助取票機">
+</div>`+ BK
+    }
+    function rMetro() {
+      $('#s5').innerHTML = `
+<h2>釜山地鐵圖</h2>
+<div class="card n">
+  <img class="metro-photo" src="busanmetro.png" alt="釜山地鐵路線圖">
+</div>`+ BK
+    }
+    function rHt() {
+      $('#s3').innerHTML = H.map((h, i) => `<div class="card n"><b>${h.n}</b><br>${h.d}<br>${h.a}<br>最近車站：${h.s}（${h.w}）<br>入住 ${h.ci}／退房 ${h.co}<br>${fi('bk' + i, '訂房編號')}<a class="btn o" target="_blank" rel="noopener" href="${mp(h.q)}">${PIN}Naver Map</a></div>`).join('')
+        + '<h2>購物區與退稅</h2>' + SH.map(s => `<div class="card b"><b>${s[0]}</b><br>${s[1]}</div>`).join('') + '<p>退稅提醒：結帳時出示護照，門檻與流程依店家及當時規定為準，機場退稅請預留時間。</p>'
+        + `<h2>旅遊資訊速查</h2><div class="card">${fi('rs', '餐廳訂位編號')}${fi('ins', '保險資料')}<div class="tels"><a class="tel" href="tel:112">🚓 警察 <b>112</b></a><a class="tel" href="tel:119">🚒 消防／救護 <b>119</b></a><a class="tel" href="tel:1330">📞 旅遊諮詢（中文）<b>1330</b></a></div></div>` + BK
+    }
+    rOv(); rDay(1); rLs(); rHt(); rPass(); rMetro(); go(0, 1); setInterval(cd, 30000);
+    /* 離線功能 */
+    const ol = () => { $('#off').hidden = navigator.onLine }; addEventListener('online', ol); addEventListener('offline', ol); ol();
+    if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => { }));
+    try { navigator.storage && navigator.storage.persist && navigator.storage.persist() } catch (e) { }
+  </script>
+</body>
+
+</html>
